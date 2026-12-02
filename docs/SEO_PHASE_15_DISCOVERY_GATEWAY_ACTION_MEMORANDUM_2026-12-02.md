@@ -65,3 +65,43 @@ A public-page check was performed after the source commits.
 The available live evidence therefore confirms the Official Hub integration and the external profile destination, but does **not** establish successful deployment of all six source changes. GitHub source commits remain intact. No repeated GSC submissions were made, and no Google indexing/ranking claim is made.
 
 **Checkpoint decision:** keep Phase 15 open for deployment propagation and verification of the five remaining assets. If the missing changes do not appear after the hosting deployment cycle, inspect the GitHub Pages build/deployment status and the configured publishing source before making further edits.
+
+
+## 9. Phase 15 media, sitemap and deployment checkpoint — 2 December 2026
+The Phase 15 work was extended to fill existing empty media slots first, then create the central photo/video discovery page as requested.
+
+### Existing media slots filled
+- **Official Hub:** populated the Riverlea visual tile with the Cloudinary night-music scene.
+- **DiggerMan Official Website:** replaced the future-image placeholder with NO LOOKING BACK Album 1 artwork and embedded the approved catalogue promo video.
+- **Media Press Kit:** populated the Riverlea image tile and the Early Video Archive with the approved catalogue promo video; added gallery navigation.
+- **The Kingpin Entertainment root presenter page:** replaced three empty text-only archive placeholders with a Riverlea photograph, NO LOOKING BACK artwork, and the catalogue promo video.
+- **Dedicated Riverlea West Archive:** existing three visual entries were already populated; added direct gallery navigation and footer link.
+- **Artist Spotlight, genre guide and 68-track catalogue:** reviewed; their existing approved portrait/release images were present. The catalogue and spotlight now link to the new gallery.
+
+### Central DiggerMan Photo & Video Gallery
+- Page: https://kingpinpkaytee-dot.github.io/diggerman-site/gallery/
+- 25 image cards and one owner-approved catalogue promo video.
+- Responsive image presentation, alt text, captions, lazy loading, canonical URL, Open Graph/Twitter metadata, ImageGallery/ImageObject/VideoObject JSON-LD.
+- Cloudinary video asset verified: public ID `diggerman/gallery/video/catalogue/diggerman-music-catalogue`, MP4, 768×1344, 1,913,310 bytes, and tagged `owner-approved`, `reviewed`, `organic-rotation`, `acer-import`, `diggerman`.
+- Gallery sitemap entry includes 25 image references and one video reference.
+
+### Master sitemap and metadata
+- Expanded the root sitemap to nine priority public URLs: Official Hub, Official Website, Music Catalogue, Photo & Video Gallery, Press Kit, Artist Spotlight, Kingpin company presenter page, Riverlea West Archive, and DiggerMan Blog.
+- Root sitemap: https://kingpinpkaytee-dot.github.io/sitemap.xml
+- DiggerMan site sitemap continues to contain the 68 individual track URLs plus the main artist pages and gallery. The 68 older track entries still lack `lastmod`; no guessed dates were added. Google specifies that `lastmod` should reflect the actual significant page update date.
+- Updated the Official Hub Open Graph title and description to describe the artist hub rather than the old press-kit title.
+- Root `robots.txt` continues to reference the root sitemap; DiggerMan site `robots.txt` references its dedicated sitemap.
+
+### Public live checks
+The web verification service successfully opened the Official Hub, DiggerMan Official Website, Press Kit, Artist Spotlight, Music Catalogue, Riverlea West Archive, new Photo & Video Gallery, genre guide, and CELESTIAL SmartLinks page. The Official Hub and Official Website live navigation expose the gallery link; the gallery is reachable through both routes. The web crawler's text extraction does not render embedded video playback, so video playback is not claimed as independently tested by the crawler.
+
+### GitHub Pages deployment evidence
+- DiggerMan Official Website / gallery repository: latest relevant Pages build for commit `c6fca30a0e26b48db91bd09f8215ec66613efc79` completed successfully (run 46935350764).
+- Press Kit: Pages build for commit `0866bc7ee8febf4f95a110e6b5d9cd278d1d9000` completed successfully (run 46935204832).
+- Root Hub: the previous deployment at `f447a6ec872ebf7c77b8fa6143e42b36d3603980` completed successfully (run 46935206717); the latest Hub+sitemap changes at `920bf0b7db6a4c8243e0620b88af9330f75154da` were still running at this checkpoint (run 46941263821).
+- Kingpin company site: the previous deployment at `70b23c3b8097e9c15462ed4aa9175f59837ea741` completed successfully (run 46935208900); the latest archive+sitemap changes at `e146f5a1e574f3c80e60f5f213a9d2f4d0d22bfd` were still running at this checkpoint (run 46941292206).
+
+### Google indexing gate — not yet submitted
+No Google Search Console indexing request has been made for this latest batch. The user has previously reported URL Inspection quota limitations; repeated URL Inspection requests are not used as a workaround. The next indexing step, after the two latest Pages builds complete, is one controlled resubmission of the updated root sitemap in the verified Search Console property, then monitor the Sitemaps report and Page Indexing report. Google states that a sitemap submission is a discovery hint, not a guarantee of crawling, indexing or ranking. Google also recommends sitemap submission for many updated URLs rather than repeatedly requesting individual URLs.
+
+**Phase 15 status:** implementation and live route checks are substantially complete. Final technical closure is waiting on the two latest GitHub Pages runs above. Search Console sitemap resubmission and subsequent Google crawl/index evidence remain a separate post-deployment step. Artist Frequency / Global Music Submission Portal remains excluded from Phase 15 development.
