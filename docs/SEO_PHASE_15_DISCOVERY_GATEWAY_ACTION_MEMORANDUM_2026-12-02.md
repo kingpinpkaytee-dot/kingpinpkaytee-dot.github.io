@@ -50,3 +50,18 @@ Artist Frequency / Global Music Submission Portal remains excluded from Phase 15
 
 ## 7. Phase 15 checkpoint
 All six approved assets now have source-level Africa Music World discovery integration. The next checkpoint is live-page verification, followed by a limited post-deployment check. No further expansion of scope is authorised by this memorandum.
+
+
+## 8. Live verification checkpoint — 2 December 2026
+A public-page check was performed after the source commits.
+
+- **Official Hub:** live page was readable and its prominent “DiggerMan Discovery — Africa Music World” link was present, resolving to the artist profile.
+- **Africa Music World artist profile:** live page opened successfully and identifies DiggerMan, listing 22 tracks across Afro-House, Afro-Rock, Afro Hip-Hop and Afro-Jazz. This verifies the external destination itself is live.
+- **Riverlea West Archive:** the public page opened, but the fetched live representation did not yet show the newly committed discovery button. The source commit is confirmed; live propagation remains unverified.
+- **Media Press Kit:** the public page opened, but the fetched representation did not yet show the new discovery link.
+- **Artist Spotlight:** the public page opened, but the fetched representation did not yet show the new discovery link.
+- **DiggerMan Official Website and Music Catalogue:** the web verification service could not retrieve these two paths in this check. This is an access/verification limitation, not proof that the pages are offline.
+
+The available live evidence therefore confirms the Official Hub integration and the external profile destination, but does **not** establish successful deployment of all six source changes. GitHub source commits remain intact. No repeated GSC submissions were made, and no Google indexing/ranking claim is made.
+
+**Checkpoint decision:** keep Phase 15 open for deployment propagation and verification of the five remaining assets. If the missing changes do not appear after the hosting deployment cycle, inspect the GitHub Pages build/deployment status and the configured publishing source before making further edits.
