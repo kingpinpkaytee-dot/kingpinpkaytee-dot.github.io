@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kingpinpkaytee-dot.github.io/sitemap.xml
-
+Sitemap: https://kingpinpkaytee-dot.github.io/diggerman-site/sitemap.xml
+Sitemap: https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/sitemap.xml
+Sitemap: https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/sitemap.xml
