@@ -129,10 +129,14 @@ Public live-page checks now confirm the Official Hub, DiggerMan Official Website
 ### Search Console handoff — not yet submitted
 No Search Console submission or indexing result is claimed. This session has no connected Search Console tool/API authorization, and the registered Acer device is currently offline, so I could not enter the verified Search Console property on the owner's behalf.
 
-The next and only required indexing action is a **single controlled submission or resubmission of the updated root sitemap** in the already verified Google Search Console property:
-`https://kingpinpkaytee-dot.github.io/sitemap.xml`
+The next and only required indexing action is **one Search Console session submitting all four sitemaps listed in the host-level `robots.txt`**, using the verified URL-prefix property `https://kingpinpkaytee-dot.github.io/`:
 
-After that, monitor the Sitemaps report for fetch/processing status and the Page indexing report for crawl/index outcomes. Do not repeatedly request individual URL inspections to bypass quota limits. The DiggerMan and company sitemap files are also discoverable through their respective `robots.txt` references; submit them separately only if those properties are verified in Search Console and need their own report tracking.
+1. `https://kingpinpkaytee-dot.github.io/sitemap.xml`
+2. `https://kingpinpkaytee-dot.github.io/diggerman-site/sitemap.xml`
+3. `https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/sitemap.xml`
+4. `https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/sitemap.xml`
+
+This submits the nine priority network pages, the catalogue and 68 individual track URLs, the gallery image/video metadata, the Press Kit page, and the company/Riverlea archive URLs for explicit Sitemaps-report tracking. After the single batch, monitor the Sitemaps report for fetch/processing status and the Page indexing report for crawl/index outcomes. Do not repeatedly request individual URL inspections to bypass quota limits.
 
 Google's current guidance confirms that sitemap submission is a discovery hint, not a guarantee of crawling or indexing; crawling may take days or weeks, and repeated URL Inspection requests for the same URL do not make Google crawl it faster. Source: Google Search Central, “Build and Submit a Sitemap” and “Ask Google to Recrawl Your URLs”.
 
@@ -158,4 +162,4 @@ Commits:
 - Root host `robots.txt`: `b7c3059b46ab272595dd77e3cd6efe5eaaae4dc2`
 - Press Kit `sitemap.xml`: `2627ec0033470beee461db0af546eaebc8238383`
 
-**Indexing handoff remains unchanged:** one controlled root sitemap submission in the verified Search Console property, followed by monitoring the Sitemaps and Page indexing reports. No repeated URL Inspection requests.
+**Indexing handoff:** one Search Console session submitting the four sitemap URLs above in the verified host property, followed by monitoring the Sitemaps and Page indexing reports. No repeated URL Inspection requests.
