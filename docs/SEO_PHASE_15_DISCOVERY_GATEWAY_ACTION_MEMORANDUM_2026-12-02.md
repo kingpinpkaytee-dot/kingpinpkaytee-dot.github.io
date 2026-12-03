@@ -163,3 +163,43 @@ Commits:
 - Press Kit `sitemap.xml`: `2627ec0033470beee461db0af546eaebc8238383`
 
 **Indexing handoff:** one Search Console session submitting the four sitemap URLs above in the verified host property, followed by monitoring the Sitemaps and Page indexing reports. No repeated URL Inspection requests.
+
+
+## 12. Five-image gallery audit and repair — 3 December 2026
+
+The owner requested a final Image & Video Gallery upload audit and repair of five missing imagery items before requesting final indexing in Search Console.
+
+### Findings
+- The live Photo & Video Gallery was inspected from the connected Acer.
+- An HTTP HEAD audit of all 25 image URLs currently displayed in the gallery returned **200 OK**. The existing embedded catalogue MP4 delivery URL also returned **200 OK**.
+- The comparison with the owner's approved DiggerMan Hub media library revealed five CELESTIAL FREQUENCY campaign visuals that existed in the source library but had not yet been uploaded to the public Cloudinary gallery collection.
+- This was a five-asset publication gap, not five HTTP-broken URLs already displayed on the page.
+
+### Repairs completed in source and Cloudinary
+Uploaded five JPG assets to Cloudinary with public delivery and campaign/gallery tags:
+1. `promo-nightlife.jpg` — “Same Vision, Bigger Dreams”
+2. `promo-performance.jpg` — “Stage Is Home”
+3. `promo-rooftop.jpg` — “Same Dreams, Bigger Moves”
+4. `promo-street.jpg` — “Riverlea to the World”
+5. `promo-studio.jpg` — “Real Music, Real Stories”
+
+New canonical Cloudinary public IDs are under `diggerman/gallery/celestial-frequency/`. Cloudinary inventory confirms each as a public JPG upload with a valid secure URL.
+
+The public gallery source now:
+- Adds a dedicated **CELESTIAL FREQUENCY Campaign Visuals** section with all five cards, descriptive alt text and captions.
+- Expands from 25 to **30 visible image cards**.
+- Expands the gallery JSON-LD from 25 to **30 ImageObject entries**.
+- Preserves the original 25 gallery entries and the catalogue promotional video embed.
+
+The DiggerMan sitemap now lists 30 gallery image references and retains the existing video sitemap metadata. Gallery `lastmod` is 3 December 2026. The master root sitemap's gallery `lastmod` is also updated to 3 December 2026. The host-level root `robots.txt` continues to advertise all four Phase 15 sitemaps.
+
+### Source commits
+- Gallery page: `3410ab5e6e5cbf1a1e6d4ab370b750d94b0bc809`
+- DiggerMan sitemap: `d63ad6eb2c173081273ea957ff3abc7ff78f77d6`
+- Gallery audit record: `a63d76f6390ac2437c0677c6d98ba2e2ddd3274c`
+- Master root sitemap: `2b8d8878d638d9b2045581cc07a142f92e5c503f`
+
+### Final indexing handoff
+The new image assets and updated gallery/sitemaps are published in source and queued for Pages deployment. The next task is to verify successful Pages runs and test the live 30-image gallery plus updated sitemap responses. After that verification, the Phase 15 crawl-discovery package is ready for the owner's final Search Console request.
+
+The session will not claim that Google has already indexed the new assets or pages. No GSC submission or URL Inspection request is being made here, per the owner's plan to request final indexing in Search Console.
