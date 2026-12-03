@@ -207,3 +207,20 @@ The session will not claim that Google has already indexed the new assets or pag
 
 ### Final live-gallery quality pass — 3 December 2026
 The deployed gallery HTML was read back from the public URL after the main media repair and confirmed to contain 30 visible cards, the five CELESTIAL FREQUENCY campaign images, and 30 ImageObject records. A final CSS separator correction and metadata refresh were committed in the DiggerMan site as `f4f5d3ac5d658e38386a5a92243801d9d4e4bef5`; the gallery build memorandum was updated in commit `09c5391e5145a53d49ad14d1ae47cfbd9b90a5c0`. The final Pages deployment after these last edits is the final verification gate. All four sitemap references remain published in the host-level `robots.txt`, and both the root and DiggerMan gallery sitemap now carry `lastmod=2026-12-03` for the updated gallery.
+
+
+## 13. Final deployment and public verification — 3 December 2026
+
+The five-image gallery repair is now deployed and publicly verifiable.
+
+- Final DiggerMan Website / Photo & Video Gallery Pages deployment: **success**, run `47045902226`, commit `09c5391e5145a53d49ad14d1ae47cfbd9b90a5c0`.
+- Final host root / Phase 15 memorandum Pages deployment: **success**, run `47046007100`, commit `699687542ed2392654128d6d9ceacf8bcab59573`.
+- Live Gallery page HTML read-back: 30 visible image cards, 30 ImageObject structured-data records, all five campaign images, corrected campaign CSS, and the existing catalogue MP4 source.
+- Live DiggerMan sitemap: 74 URL entries, 33 image references in total (three artist home references plus 30 gallery references), one video metadata entry, gallery `lastmod=2026-12-03`.
+- Live master sitemap: nine priority URLs with gallery `lastmod=2026-12-03`.
+- Live host root `robots.txt`: four sitemap directives (Hub master, DiggerMan site/catalogue/gallery, Media Press Kit, and Kingpin company/Riverlea Archive).
+
+### Final owner handoff
+Phase 15 implementation, five-image repair, public deployment, and crawler-discovery preparation are complete. The four sitemap files are publicly referenced by the host-level `robots.txt`; the master and DiggerMan gallery sitemap dates reflect the 3 December media update.
+
+**Google Search Console submission and actual indexing remain with the owner.** No GSC request was issued in this session and no claim is made that Google has already indexed the new work. Google states that sitemap submission is a discovery hint, not a guarantee; a sitemap can expose many URLs and image/video metadata to Google, while URL Inspection is intended for a few URLs. The Search Console Sitemaps report is the appropriate place to monitor sitemap fetch and processing status.
