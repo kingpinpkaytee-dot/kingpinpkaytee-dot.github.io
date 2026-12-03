@@ -139,3 +139,23 @@ Google's current guidance confirms that sitemap submission is a discovery hint, 
 **Phase 15 technical status: COMPLETE.**  
 **Google Search Console submission / actual indexing status: PENDING OWNER-AUTHORIZED SEARCH CONSOLE ACCESS.**  
 No indexing, ranking, traffic, or video-playback claim is made without the corresponding evidence.
+
+
+## 11. Host-level sitemap discovery improvement — 3 December 2026
+
+A final crawl-discovery refinement was committed after reviewing the shared GitHub Pages host structure. All four relevant sitemaps now appear as separate `Sitemap:` directives in the host-level root `robots.txt`, rather than relying on `robots.txt` files nested under project subpaths:
+
+1. `https://kingpinpkaytee-dot.github.io/sitemap.xml` — nine priority public entry points.
+2. `https://kingpinpkaytee-dot.github.io/diggerman-site/sitemap.xml` — official artist site, 68 individual track URLs, gallery image and video metadata.
+3. `https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/sitemap.xml` — official Press Kit page.
+4. `https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/sitemap.xml` — company presenter page and dedicated Riverlea West Archive, with image/video metadata.
+
+The Press Kit sitemap `lastmod` was also corrected from 16 November to **2 December 2026**, reflecting the significant image/video and navigation updates made on that date. No historical dates were fabricated.
+
+This improves Google's ability to discover the subordinate sitemaps when it next fetches the host-level `robots.txt`. Google's guidance permits multiple sitemap lines in one robots.txt file. These references still do not equal a Search Console submission or prove that Google has fetched, crawled or indexed the URLs.
+
+Commits:
+- Root host `robots.txt`: `b7c3059b46ab272595dd77e3cd6efe5eaaae4dc2`
+- Press Kit `sitemap.xml`: `2627ec0033470beee461db0af546eaebc8238383`
+
+**Indexing handoff remains unchanged:** one controlled root sitemap submission in the verified Search Console property, followed by monitoring the Sitemaps and Page indexing reports. No repeated URL Inspection requests.
