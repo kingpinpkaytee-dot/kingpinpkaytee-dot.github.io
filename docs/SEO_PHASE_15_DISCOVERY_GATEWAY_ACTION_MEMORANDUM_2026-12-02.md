@@ -1,6 +1,6 @@
 # Phase 15 Action Memorandum — DiggerMan Discovery Gateway
 **Date:** 2 December 2026  
-**Status:** Source-level integration committed; live deployment verification pending.
+**Status:** Phase 15 implementation and public live verification complete; Google Search Console sitemap submission remains the final owner-authorized indexing handoff.
 
 ## 1. Purpose
 Record the Phase 15 implementation of the owner-prioritised external discovery destination, **DiggerMan Discovery — Africa Music World**, across the DiggerMan identity network.
@@ -105,3 +105,37 @@ The web verification service successfully opened the Official Hub, DiggerMan Off
 No Google Search Console indexing request has been made for this latest batch. The user has previously reported URL Inspection quota limitations; repeated URL Inspection requests are not used as a workaround. The next indexing step, after the two latest Pages builds complete, is one controlled resubmission of the updated root sitemap in the verified Search Console property, then monitor the Sitemaps report and Page Indexing report. Google states that a sitemap submission is a discovery hint, not a guarantee of crawling, indexing or ranking. Google also recommends sitemap submission for many updated URLs rather than repeatedly requesting individual URLs.
 
 **Phase 15 status:** implementation and live route checks are substantially complete. Final technical closure is waiting on the two latest GitHub Pages runs above. Search Console sitemap resubmission and subsequent Google crawl/index evidence remain a separate post-deployment step. Artist Frequency / Global Music Submission Portal remains excluded from Phase 15 development.
+
+
+## 10. Final Phase 15 closure and indexing handoff — 3 December 2026
+
+### Implementation and live verification
+The outstanding deployment checks from the 2 December checkpoint have now been resolved. Latest relevant GitHub Pages deployments report success:
+
+- **Official Hub / Artist Spotlight:** run `46941420055`, commit `ad6f8808a30714f8a3b069af7c5564cdc72dd976` — success.
+- **DiggerMan Official Website / Music Catalogue / Photo & Video Gallery:** run `46941458888`, commit `b892bc5d175ea1cf03030277b84ccbc495f4f0b5` — success.
+- **Media Press Kit:** run `46935204832`, commit `0866bc7ee8febf4f95a110e6b5d9cd278d1d9000` — success.
+- **The Kingpin Entertainment / Riverlea West Archive:** run `46941292206`, commit `e146f5a1e574f3c80e60f5f213a9d2f4d0d22bfd` — success.
+
+Public live-page checks now confirm the Official Hub, DiggerMan Official Website, 68-track Music Catalogue, Press Kit, Artist Spotlight, Kingpin company presenter page, dedicated Riverlea West Archive, and central Photo & Video Gallery are accessible. The gallery exposes 25 image entries and the approved catalogue promo video section. Cross-links to the gallery are visible from the hub, official artist site, press kit, artist spotlight, company presenter page and dedicated Riverlea archive. The crawler's text representation does not independently validate actual video playback.
+
+### Sitemap readiness
+- The root sitemap contains nine priority public URLs and its `robots.txt` references `https://kingpinpkaytee-dot.github.io/sitemap.xml`.
+- The DiggerMan sitemap contains the 68 individual track URLs and the artist's core pages, plus image/video metadata for the central gallery. Its `robots.txt` references `https://kingpinpkaytee-dot.github.io/diggerman-site/sitemap.xml`.
+- The Kingpin company sitemap includes the company presenter page and Riverlea West Archive, with image/video metadata for the company page.
+- Significant page updates use truthful `lastmod` values dated 2 December 2026. Historical track entries without a known actual update date remain without invented `lastmod` values.
+- Artist Frequency / Global Music Submission Portal remains excluded from Phase 15 development. Its separate sitemap quota issue is not a reason to change or repeatedly resubmit the DiggerMan sitemaps.
+
+### Search Console handoff — not yet submitted
+No Search Console submission or indexing result is claimed. This session has no connected Search Console tool/API authorization, and the registered Acer device is currently offline, so I could not enter the verified Search Console property on the owner's behalf.
+
+The next and only required indexing action is a **single controlled submission or resubmission of the updated root sitemap** in the already verified Google Search Console property:
+`https://kingpinpkaytee-dot.github.io/sitemap.xml`
+
+After that, monitor the Sitemaps report for fetch/processing status and the Page indexing report for crawl/index outcomes. Do not repeatedly request individual URL inspections to bypass quota limits. The DiggerMan and company sitemap files are also discoverable through their respective `robots.txt` references; submit them separately only if those properties are verified in Search Console and need their own report tracking.
+
+Google's current guidance confirms that sitemap submission is a discovery hint, not a guarantee of crawling or indexing; crawling may take days or weeks, and repeated URL Inspection requests for the same URL do not make Google crawl it faster. Source: Google Search Central, “Build and Submit a Sitemap” and “Ask Google to Recrawl Your URLs”.
+
+**Phase 15 technical status: COMPLETE.**  
+**Google Search Console submission / actual indexing status: PENDING OWNER-AUTHORIZED SEARCH CONSOLE ACCESS.**  
+No indexing, ranking, traffic, or video-playback claim is made without the corresponding evidence.
