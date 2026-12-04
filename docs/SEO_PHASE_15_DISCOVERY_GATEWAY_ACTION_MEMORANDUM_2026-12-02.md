@@ -519,3 +519,48 @@ The owner previously reported successful Google Search Console operations for al
 - **IndexNow:** 80/80 unique URLs notified; HTTP 200 accepted.
 - **Google crawl/indexing outcome:** remains governed by Google Search Console reports; no new Google-indexing claim is made by this IndexNow submission.
 
+
+
+## 20. Google Search Console sitemap and indexing-request score — 5 December 2026
+
+The owner supplied the current Google Search Console outcome for the four Phase 15 sitemap properties. This section supersedes any earlier statement in this memorandum implying that all four indexing requests were accepted.
+
+### Google Search Console result
+
+| Operation | Successful | Attempted | Result |
+|---|---:|---:|---|
+| Add sitemap | 4 | 4 | **4/4 — 100% success** |
+| Request indexing | 0 | 4 | **0/4 — Quota_Exceeded** |
+
+All four sitemap additions were successful. None of the four separate indexing requests was accepted because Search Console returned `Quota_Exceeded`.
+
+This quota response is an indexing-request limitation. It does not undo the successful sitemap additions, invalidate the live sitemap files, or establish that Google rejected the pages themselves. No quota-bypass or repeated-request workaround is being used.
+
+### Phase 15 potential crawl, index and rank pass rate
+
+The owner-defined operational formula counts both sitemap addition and indexing-request outcomes:
+
+- Successful operations: 4 sitemap additions.
+- Unsuccessful / quota-blocked operations: 4 indexing requests.
+- Total operations: 8.
+- **Phase 15 pass rate: 4 / 8 = 50%.**
+
+**Potential Crawl, Index & Rank Pass Rate: 50%.**
+
+The corresponding **Potential Crawl, Index & Ranking Confidence: 50%** is the owner's derived operational confidence indicator, calculated directly from the Phase 15 pass rate. Google supplied the successful sitemap-addition and `Quota_Exceeded` outcomes; Google did not issue a 50% crawl, indexing or ranking-confidence score.
+
+### Interpretation
+
+The 50% figure measures completion of the eight-step Search Console handoff, not the proportion of pages indexed, the probability of ranking, or Google's assessment of DiggerMan's authority. The four successfully added sitemaps provide crawl-discovery paths; actual crawling, indexing and ranking remain unconfirmed until Google reports corresponding evidence in the Sitemaps, Page indexing and Search performance reports.
+
+The previously completed 80-URL IndexNow notification remains a separate discovery notification to participating IndexNow-enabled search engines. It does not change this Google Search Console score and does not substitute for Google indexing, because Google does not participate in IndexNow.
+
+### Updated Phase 15 status
+
+- Sitemap additions: **4/4 — 100% success**.
+- Google indexing requests: **0/4 — Quota_Exceeded**.
+- Phase 15 Search Console operation pass rate: **50% (4/8)**.
+- Owner-defined potential crawl, index and ranking confidence indicator: **50%**.
+- Actual Google crawling, indexing and ranking: **pending / not established by this score**.
+
+This section is the current authoritative record of the Google Search Console handoff result as of 5 December 2026.
