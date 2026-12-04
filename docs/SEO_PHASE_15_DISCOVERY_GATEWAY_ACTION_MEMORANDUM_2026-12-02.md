@@ -289,3 +289,38 @@ The linked machine-readable `diggerman-entity-profile.json` was aligned with the
 **Phase 15 link integration and seven-page deployment audit: complete.**  
 **Apple Music and Shazam remain distinct artist destinations. No existing Shazam, Deezer or YouTube Music link was replaced.**
 
+## 15. Rendered live-page reconciliation — 4 December 2026
+
+A final browser-rendered text audit was run against all seven public page routes after the GitHub Pages workflows reported success.
+
+### Rendered Apple Music section observed
+
+The external page reader exposed the dedicated Apple Music section and artist link on:
+- DiggerMan Official Website
+- Official Music Catalogue
+- The Kingpin Entertainment company page
+- Riverlea West Archive
+
+### Rendered Apple Music section not observed in this reader snapshot
+
+The page reader fetched these routes successfully, but their returned text ended after the existing YouTube Music block and did not expose the newly committed Apple Music section:
+- Official DiggerMan Hub
+- Media Press Kit
+- Artist Spotlight
+
+This is a discrepancy between the confirmed GitHub source (where the Apple Music sections and structured-data references exist) and the rendered representation returned by the external page reader. The corresponding GitHub Pages runs are successful and point to the commits containing the changes. The pages themselves render; the missing Apple Music text in this reader snapshot is **not** evidence that the sites are offline. It could reflect stale serving/cache or a publishing/rendering mismatch, but the available evidence does not distinguish those causes.
+
+**Verification status is therefore split:**
+- Seven of seven source files: Apple Music visible link and MusicGroup structured-data link confirmed in GitHub source read-back.
+- Seven of seven affected page deployments: latest GitHub Pages workflows completed successfully against the relevant source commits.
+- Four of seven routes: Apple Music block observed in returned live rendered text.
+- Three of seven routes (Hub, Press Kit, Artist Spotlight): public rendered Apple Music block remains unverified by this reader and must not be represented as independently live-confirmed until a fresh served-page check exposes it.
+
+The Apple Music artist destination itself was opened successfully. The supplied South African URL redirects the page reader to Apple's US storefront representation while retaining artist ID `6791728105`; this regional redirect does not change the canonical South African URL that was inserted into DiggerMan's pages.
+
+### Closure note
+
+The source and deployment implementation is complete. The final public-content verification is **partially confirmed** because of the three rendered-page discrepancies above. Do not make further source edits solely to chase a possibly stale reader cache; the next technical comparison should inspect the actual served HTML/deployment artifact for the Hub, Press Kit and Artist Spotlight routes and then correct the publishing source only if the served HTML is genuinely behind the successful deployment.
+
+No Google indexing or ranking outcome is inferred from these checks.
+
