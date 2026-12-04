@@ -224,3 +224,68 @@ The five-image gallery repair is now deployed and publicly verifiable.
 Phase 15 implementation, five-image repair, public deployment, and crawler-discovery preparation are complete. The four sitemap files are publicly referenced by the host-level `robots.txt`; the master and DiggerMan gallery sitemap dates reflect the 3 December media update.
 
 **Google Search Console submission and actual indexing remain with the owner.** No GSC request was issued in this session and no claim is made that Google has already indexed the new work. Google states that sitemap submission is a discovery hint, not a guarantee; a sitemap can expose many URLs and image/video metadata to Google, while URL Inspection is intended for a few URLs. The Search Console Sitemaps report is the appropriate place to monitor sitemap fetch and processing status.
+
+## 14. Apple Music artist profile integration and seven-page deployment/link audit — 4 December 2026
+
+### Audit scope and sitemap reconciliation
+
+The owner-provided Apple Music artist destination was treated as a separate DSP identity from the existing Shazam profile:
+
+- **Apple Music:** https://music.apple.com/za/artist/diggerman/6791728105
+- **Shazam:** https://www.shazam.com/artist/diggerman/6791728105
+
+The existing Shazam destination was retained unchanged. The Apple Music artist URL was added separately to the visible artist-link section and the DiggerMan `MusicGroup.sameAs` structured data on each of the seven priority pages listed below.
+
+The four sitemap source files were reviewed and reconciled against the host-level `robots.txt`:
+
+| Sitemap | URL entries in source | Scope |
+|---|---:|---|
+| https://kingpinpkaytee-dot.github.io/sitemap.xml | 9 | Master set of priority network pages |
+| https://kingpinpkaytee-dot.github.io/diggerman-site/sitemap.xml | 74 | DiggerMan website, catalogue, track URLs and gallery metadata |
+| https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/sitemap.xml | 1 | Official Media Press Kit |
+| https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/sitemap.xml | 2 | Company presenter page and Riverlea West Archive |
+| **Total sitemap records** | **86** | **80 distinct page URLs after six intentional cross-sitemap overlaps** |
+
+The host-level `robots.txt` contains all four sitemap directives. All seven priority page URLs listed below appear in the master sitemap and in their relevant subordinate sitemap where one exists. Their `lastmod` values were already set to **2026-12-04**, so no sitemap date was invented or changed during this update. The two other master-sitemap destinations (the Photo & Video Gallery and the DiggerMan Blog index) were not part of the seven-page Apple Music rollout.
+
+### Seven-page link audit and implementation
+
+| Priority page | Source file | Apple Music visible + structured data | Songstats visible link | Deployment |
+|---|---|---|---|---|
+| Official DiggerMan Hub — https://kingpinpkaytee-dot.github.io/ | Root Hub `index.html` | Added | Existing link retained | Pages run **47332002961 — success** |
+| DiggerMan Official Website — https://kingpinpkaytee-dot.github.io/diggerman-site/ | `diggerman-site/index.html` | Added | Existing link retained | Pages run **47331943788 — success** |
+| Official Music Catalogue — https://kingpinpkaytee-dot.github.io/diggerman-site/music/ | `diggerman-site/music/index.html` | Added; previous generic US Apple Music search target replaced with the exact ZA artist profile | Added | Pages run **47331943788 — success** |
+| Media Press Kit — https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/ | Press Kit `index.html` | Added | Existing link retained | Pages run **47331846933 — success** |
+| Artist Spotlight — https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/ | `blog/diggerman-artist-spotlight/index.html` | Added | Added | Pages run **47332002961 — success** |
+| The Kingpin Entertainment — https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/ | Company `index.html` | Added | Existing link retained | Pages run **47331957969 — success** |
+| Riverlea West Archive — https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/ | `riverlea-west-archive/index.html` | Added | Added | Pages run **47331957969 — success** |
+
+All four GitHub Pages deployment workflows completed successfully against the latest repository commits containing the relevant page changes:
+- Official Hub + Artist Spotlight: run `47332002961`, latest repository commit `137ca76f11d044e3ae6620331c68ba883a49ee33`.
+- DiggerMan Official Website + Music Catalogue: run `47331943788`, latest repository commit `ab4300749d13d749b9351a63512e9d51a19df035`.
+- Media Press Kit: run `47331846933`, commit `49b9f24c012e9d1012e7f6cd4ed10ae6bf2823af`.
+- The Kingpin Entertainment + Riverlea West Archive: run `47331957969`, latest repository commit `ce97ce586494d95e6c62e5026d4a1f2b355f3fa0`.
+
+### Cross-platform identity and link findings
+
+A source read-back was performed after the commits. All seven page files now contain:
+- the exact Apple Music artist link in a visible section and in the DiggerMan MusicGroup structured-data `sameAs` list;
+- the existing Shazam artist link, preserved as a distinct DSP destination;
+- the existing Deezer gateway and YouTube Music channel links;
+- the correct DiggerMan Spotify artist profile;
+- the Songstats profile link, now visibly present on all seven pages; the Catalogue, Artist Spotlight and Riverlea West Archive were the three pages that needed the visible Songstats section added.
+
+The audit also checked the two verified Facebook page destinations. The seven page files consistently reference the DiggerMan Page at `https://www.facebook.com/nhlakaniphodube23` and The Kingpin Page at `https://www.facebook.com/DicoNhlakaniphoPhakathi`. No unverified legacy Facebook URL was found in those seven page files.
+
+The linked machine-readable `diggerman-entity-profile.json` was aligned with the same DSP/analytics identities: Apple Music, Shazam, Deezer, YouTube Music and Songstats were added to the MusicGroup identity; the verified DiggerMan Facebook Page was set on the artist identity; the verified Kingpin Facebook Page was set on the parent Organization; and the unverified legacy Facebook references were removed from the relevant entity fields. The supplementary `index.md` reference was corrected to use the two verified Facebook pages and now includes the Apple Music artist profile.
+
+### Verification boundaries and indexing
+
+- GitHub Pages deployment status is confirmed successful for all four repositories, covering the seven page changes.
+- GitHub source read-back confirms all seven page files contain the expected Apple Music, Songstats, Shazam, Deezer, YouTube Music, Spotify and verified Facebook references.
+- The web verification reader could directly render the Official Hub, Media Press Kit and Artist Spotlight during this audit. It returned internal access errors for the DiggerMan Website, Music Catalogue, company page, archive and raw sitemap URLs; those tool errors are **not** evidence that those pages are offline. Deployment success and source read-back are the evidence available for those routes in this check.
+- The owner previously confirmed that all four sitemaps were submitted in Google Search Console on 3 December 2026. This audit did not repeat those submissions. Google crawl, indexing and ranking outcomes remain subject to Search Console reporting and are not inferred from a successful Pages build or a sitemap entry.
+
+**Phase 15 link integration and seven-page deployment audit: complete.**  
+**Apple Music and Shazam remain distinct artist destinations. No existing Shazam, Deezer or YouTube Music link was replaced.**
+
