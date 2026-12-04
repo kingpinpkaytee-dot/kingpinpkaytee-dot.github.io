@@ -377,3 +377,44 @@ The sitemap URL counts and dates remain as recorded in Section 14. The existence
 
 Google Search Console submission is not repeated by this audit. Successful HTTP fetches, sitemap XML validity and GitHub Pages deployment success are not substitutes for Google's Sitemaps report or Page indexing report. No claim is made that the newly linked destination or all sitemap URLs are already indexed or ranking.
 
+## 17. IndexNow setup and first bulk URL notification — 4 December 2026
+
+### Key installation and verification
+
+- Created a 256-bit random IndexNow key using the required supported characters.
+- Published the plain UTF-8 verification file at the host root:
+  `https://kingpinpkaytee-dot.github.io/a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff.txt`
+- GitHub Pages deployment for the key-file commit `c29ad7daed57536c51bfa2f45808e5df5c9c509f` completed successfully, run `47335015571`.
+- Direct HTTP verification from the owner's Acer returned **200 OK** for the key file, and the downloaded file content matched the key exactly.
+- The key file is public by protocol design; it is not an account password or a private access token.
+
+### First submission
+
+Sent one bulk JSON request to the IndexNow global endpoint:
+- Endpoint: `https://api.indexnow.org/indexnow`
+- Host: `kingpinpkaytee-dot.github.io`
+- URLs submitted: **8**
+- Response: **HTTP 202 Accepted**
+- Response body: empty, as returned by the endpoint.
+
+The eight notified URLs were the seven priority public pages audited in Sections 14–16, plus the updated machine-readable entity profile:
+1. `https://kingpinpkaytee-dot.github.io/`
+2. `https://kingpinpkaytee-dot.github.io/diggerman-site/`
+3. `https://kingpinpkaytee-dot.github.io/diggerman-site/music/`
+4. `https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/`
+5. `https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/`
+6. `https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/`
+7. `https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/`
+8. `https://kingpinpkaytee-dot.github.io/diggerman-entity-profile.json`
+
+### Interpretation and Google handoff
+
+IndexNow's first-use HTTP 202 response means that the notification was received and the participating service may verify the published key before proceeding. It is not evidence that the URLs have already been crawled or indexed. The key file itself independently passed the direct HTTP/body-match check.
+
+IndexNow shares submitted notifications among participating IndexNow-enabled search engines. **Google does not participate in IndexNow.** Therefore this submission is an additional discovery signal for participating engines; it does not replace the owner's planned Google Search Console sitemap submissions or any quota-permitted URL Inspection requests.
+
+The owner will perform the four sitemap submissions and any Google URL Inspection requests that the available quota permits. This run did not access or change Google Search Console.
+
+**IndexNow key deployment and first eight-URL bulk notification: complete (HTTP 202 Accepted).**  
+**Crawl and indexing outcome: pending; no indexing or ranking claim is made.**
+
