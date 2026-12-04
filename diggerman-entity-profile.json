@@ -30,17 +30,25 @@
     "https://soundcloud.com/diggerman-768471594",
     "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503",
     "https://www.instagram.com/nhlakanipho_phakathi",
-    "https://www.facebook.com/DiggerManAndTheKingpinEntertainment",
     "https://www.threads.net/@nhlakanipho_phakathi",
     "https://x.com/KPkaytee1346",
     "https://www.tiktok.com/@dico_nhlakaniphophakathi",
-    "https://caribsocial.net/artist/diggerman"
+    "https://caribsocial.net/artist/diggerman",
+    "https://music.apple.com/za/artist/diggerman/6791728105",
+    "https://www.shazam.com/artist/diggerman/6791728105",
+    "https://link.deezer.com/s/358qxUdWf7zazSid2Cd6o",
+    "https://music.youtube.com/channel/UCwnuf4hPtc7vdTxVhSFxEAg",
+    "https://songstats.com/artist/fic8756h/diggerman",
+    "https://www.facebook.com/nhlakaniphodube23"
   ],
   "parentOrganization": {
     "@type": "Organization",
     "@id": "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/#company",
     "name": "The Kingpin Entertainment Pty Ltd",
-    "url": "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/"
+    "url": "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/",
+    "sameAs": [
+      "https://www.facebook.com/DicoNhlakaniphoPhakathi"
+    ]
   },
   "subjectOf": [
     {
@@ -68,7 +76,6 @@
     "sameAs": [
       "https://www.linkedin.com/in/kingpin-pkaytee-970036393",
       "https://www.instagram.com/nhlakanipho_phakathi",
-      "https://www.facebook.com/nhlakanipho.dube.75",
       "https://www.threads.net/@nhlakanipho_phakathi",
       "https://x.com/KPkaytee1346",
       "https://www.tiktok.com/@dico_nhlakaniphophakathi"
