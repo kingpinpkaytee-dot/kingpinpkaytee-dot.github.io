@@ -418,3 +418,21 @@ The owner will perform the four sitemap submissions and any Google URL Inspectio
 **IndexNow key deployment and first eight-URL bulk notification: complete (HTTP 202 Accepted).**  
 **Crawl and indexing outcome: pending; no indexing or ranking claim is made.**
 
+
+
+## 18. TIDAL artist profile integration — 4 December 2026
+
+The owner supplied the official DiggerMan TIDAL artist profile:
+- https://tidal.com/artist/82818606/u
+
+The exact artist-profile URL was added to the visible external artist discovery section and MusicGroup structured-data `sameAs` references on:
+1. Official Hub — commit `798d0571eb56c844f44d692aa505d2ffe5554b3a`
+2. DiggerMan Official Website — commit `aee9166139ac9075d10bb0d57a40f3c039afe303`
+3. Official Music Catalogue — commit `89a968a8bf89d9c0cf0b4141e992368f4b4e861c`; the previous generic TIDAL search destination was replaced by the exact artist profile.
+4. Media Press Kit — commit `14fb1a18d0c93b267e08b9df116c4be993c36827`
+5. Artist Spotlight — commit `5a02bf56d9170594f2baf9280b66d4d89b8a470a`
+6. The Kingpin Entertainment / Riverlea West Archive presenter page — commit `07348869f1916ae661aa7d8e042635a66bb2d969`
+
+The central DiggerMan entity profile JSON-LD `sameAs` array was also updated — commit `a46a5df49e63ad2f41aabc723ddb4525a2a64a46`.
+
+This records the owner-supplied TIDAL artist destination as an identity/discovery reference. It does not assert streaming activity, catalogue completeness, or indexing. GitHub source commits are confirmed; GitHub Pages deployment and live-page propagation must complete before claiming public deployment verification. Google Search Console sitemap/URL requests are not repeated as part of this change.
