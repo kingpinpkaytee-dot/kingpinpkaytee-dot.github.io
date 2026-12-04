@@ -324,3 +324,56 @@ The source and deployment implementation is complete. The final public-content v
 
 No Google indexing or ranking outcome is inferred from these checks.
 
+## 16. Final served-HTML and four-sitemap HTTP audit — 4 December 2026
+
+The three routes previously marked as not independently visible by the web text reader were checked again using direct HTTP requests from the owner's online Acer computer. This resolves the earlier rendered-reader discrepancy.
+
+### Seven priority page routes — direct HTTP results
+
+All seven pages returned **HTTP 200 OK**. The served HTML for every route contains the exact Apple Music South African artist URL and dedicated Apple Music section, the Apple Music MusicGroup structured-data reference, Songstats, Shazam, Deezer, YouTube Music, and both owner-confirmed Facebook Page destinations.
+
+| Public route | HTTP | Apple Music visible section + exact link | Structured artist link | Other audited destinations |
+|---|---:|---|---|---|
+| Official DiggerMan Hub | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| DiggerMan Official Website | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| Music Catalogue | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| Media Press Kit | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| Artist Spotlight | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| The Kingpin Entertainment | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+| Riverlea West Archive | 200 | Pass | Pass | Songstats, Shazam, Deezer, YouTube Music, both Facebook Pages — Pass |
+
+The direct Acer HTTP audit found all seven routes serving the latest integrations. Therefore, the earlier absence in the external web text reader was a limitation of that reader's returned page snapshot, not an actual missing Apple Music link or a failed GitHub Pages publication. No additional page-source repair was required.
+
+### Four sitemap and host robots.txt — direct HTTP results
+
+Each sitemap returned **HTTP 200 OK**, had XML content type, and parsed successfully as XML:
+
+| Public sitemap | HTTP | URL records |
+|---|---:|---:|
+| Master Hub sitemap | 200 | 9 |
+| DiggerMan Website / Music Catalogue / Gallery sitemap | 200 | 74 |
+| Media Press Kit sitemap | 200 | 1 |
+| Kingpin Entertainment / Riverlea West Archive sitemap | 200 | 2 |
+| **Total** | **All 200** | **86 records** |
+
+The four files contain **80 distinct URL values**, with six deliberate duplicate listings where priority pages are represented both in the master sitemap and in their own subordinate site sitemap.
+
+The host-level `https://kingpinpkaytee-dot.github.io/robots.txt` also returned **HTTP 200 OK** and contains exactly four `Sitemap:` directives, matching the four public sitemap URLs listed above. The earlier PowerShell check that showed zero directives used an incorrectly escaped line split; a subsequent direct regular-expression parse read all four correctly. This correction is recorded so the first intermediate result is not mistaken for the final robots.txt finding.
+
+The sitemap URL counts and dates remain as recorded in Section 14. The existence and HTTP availability of the sitemaps do not themselves prove that Google has crawled or indexed every URL.
+
+### Final status
+
+- **Apple Music link integration:** 7/7 pages complete.
+- **Songstats visible link:** 7/7 pages complete.
+- **Shazam, Deezer and YouTube Music:** preserved and found on all 7 served pages.
+- **Verified Facebook Pages:** both found on all 7 served pages.
+- **Priority page HTTP availability:** 7/7 returned HTTP 200.
+- **Public sitemap HTTP and XML validation:** 4/4 returned HTTP 200 and parsed successfully.
+- **Host-level robots.txt:** HTTP 200; all four sitemap directives present.
+- **GitHub Pages deployment workflows:** all four repository deployments confirmed successful in Section 14; the audit memorandum deployment in Section 15 also succeeded.
+
+**Phase 15 source, deployment, served-page and sitemap/robots verification: COMPLETE.**
+
+Google Search Console submission is not repeated by this audit. Successful HTTP fetches, sitemap XML validity and GitHub Pages deployment success are not substitutes for Google's Sitemaps report or Page indexing report. No claim is made that the newly linked destination or all sitemap URLs are already indexed or ranking.
+
