@@ -66,8 +66,47 @@ These are Artist Frequency operational jobs, not SEO jobs. They were deliberatel
 
 ## 6. Verification boundaries and current status
 
-This record documents source reconciliation and a read-only scheduler inspection. It does not claim that Google has indexed the Africa Music World profile or all connected pages, nor that rankings have changed. Existing sitemap and Search Console results remain separate operational measures.
+This record documents source reconciliation, a read-only scheduler inspection and the IndexNow refresh in Section 7. It does not claim that Google has indexed the Africa Music World profile or all connected pages, nor that rankings have changed. Google Search Console remains a separate owner-operated step.
 
 **Phase 16 milestone:** Africa Music World backlink to the Official Hub confirmed by the publisher.  
 **Phase 16 progress percentage:** 10% as reported by the project owner.  
 **Remaining SEO work:** continue quality external references, protect canonical identity consistency, and verify search-engine discovery without altering the Artist Frequency service schedules.
+
+
+## 7. IndexNow discovery refresh — 17 December 2026
+
+At approximately 22:09 SAST, one controlled refresh was submitted to the IndexNow global endpoint at https://api.indexnow.org/indexnow using the existing host-specific public verification keys. No key was rotated and no sitemap, site content or service schedule was changed by the submission workflow.
+
+### Preflight verification
+
+- The GitHub Pages root-host key file returned its exact matching key contents.
+- The Artist Frequency pages.dev key file returned its exact matching key contents.
+- All six selected GitHub Pages routes returned HTTP 200.
+- The Artist Frequency production homepage returned HTTP 200.
+
+### Submitted URL set
+
+GitHub Pages host — 6 URLs:
+1. https://kingpinpkaytee-dot.github.io/
+2. https://kingpinpkaytee-dot.github.io/diggerman-site/
+3. https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/
+4. https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/
+5. https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/
+6. https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/
+
+Artist Frequency host — 1 URL:
+7. https://global-music-submission-portal.pages.dev/
+
+### Submission outcome and limits
+
+- GitHub Pages host bulk notification: HTTP 200 OK.
+- Artist Frequency host bulk notification: HTTP 200 OK.
+- Total: 7/7 URLs notified, with both requests accepted by the IndexNow global endpoint.
+- The global endpoint distributes notifications through the IndexNow participating search-engine network. This is a discovery notification, not proof that any engine has crawled, indexed or ranked the URLs.
+- Google does not participate in IndexNow. This refresh does not submit to Google and does not replace the owner's four-sitemap Google Search Console handoff.
+
+Execution record: https://github.com/kingpinpkaytee-dot/kingpinpkaytee-dot.github.io/actions/runs/50146517327
+
+IndexNow notification: complete — 7/7 routes preflighted and both host requests returned HTTP 200.
+Google Search Console: intentionally left to the owner; no GSC action was performed in this run.
+Crawl, index and ranking outcomes: pending independent search-engine reporting.
