@@ -1,0 +1,101 @@
+name: One-time IndexNow refresh — Phase 16
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/indexnow-refresh-2026-12-17.yml
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public key files and target routes
+        shell: bash
+        env:
+          HUB_KEY: a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff
+          HUB_KEY_URL: https://kingpinpkaytee-dot.github.io/a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff.txt
+          PORTAL_KEY: 410a094d5ddc43e98998bab2842bcc3b
+          PORTAL_KEY_URL: https://global-music-submission-portal.pages.dev/410a094d5ddc43e98998bab2842bcc3b.txt
+        run: |
+          set -euo pipefail
+
+          verify_key() {
+            local key="$1"
+            local key_url="$2"
+            local actual
+            actual="$(curl --fail --silent --show-error --location "$key_url" | tr -d '\r\n')"
+            if [[ "$actual" != "$key" ]]; then
+              echo "Key verification failed: $key_url" >&2
+              exit 1
+            fi
+            echo "Verified key file: $key_url"
+          }
+
+          verify_route() {
+            local url="$1"
+            local code
+            code="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' --head "$url")"
+            echo "$code $url"
+            [[ "$code" =~ ^2[0-9][0-9]$ ]]
+          }
+
+          verify_key "$HUB_KEY" "$HUB_KEY_URL"
+          verify_key "$PORTAL_KEY" "$PORTAL_KEY_URL"
+
+          HUB_URLS='[
+            "https://kingpinpkaytee-dot.github.io/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/",
+            "https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/"
+          ]'
+          PORTAL_URLS='["https://global-music-submission-portal.pages.dev/"]'
+
+          while IFS= read -r url; do
+            verify_route "$url"
+          done < <(jq -r '.[]' <<< "$HUB_URLS")
+          verify_route "https://global-music-submission-portal.pages.dev/"
+
+          submit_batch() {
+            local host="$1"
+            local key="$2"
+            local key_url="$3"
+            local urls_json="$4"
+            local payload
+            local code
+            local body_file
+            body_file="$(mktemp)"
+            payload="$(jq -n \
+              --arg host "$host" \
+              --arg key "$key" \
+              --arg keyLocation "$key_url" \
+              --argjson urlList "$urls_json" \
+              '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urlList}')"
+
+            code="$(curl --silent --show-error --output "$body_file" --write-out '%{http_code}' \
+              --request POST \
+              --header 'Content-Type: application/json; charset=utf-8' \
+              --data "$payload" \
+              https://api.indexnow.org/indexnow)"
+
+            echo "IndexNow response for $host: HTTP $code"
+            if [[ -s "$body_file" ]]; then
+              cat "$body_file"
+            fi
+            echo
+            rm -f "$body_file"
+
+            case "$code" in
+              200|202) ;;
+              *) echo "IndexNow submission failed for $host" >&2; exit 1 ;;
+            esac
+          }
+
+          submit_batch "kingpinpkaytee-dot.github.io" "$HUB_KEY" "$HUB_KEY_URL" "$HUB_URLS"
+          submit_batch "global-music-submission-portal.pages.dev" "$PORTAL_KEY" "$PORTAL_KEY_URL" "$PORTAL_URLS"
