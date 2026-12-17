@@ -24,6 +24,7 @@
 | **Standalone Artist Blog** | [DiggerMan Artist Spotlight](https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/) |
 | **Spotify Promocards** | [Open the verified Promocards link](https://promocards.byspotify.com/api/share/2cd6b32c-b025-4fd7-a4d1-22992267d033) |
 | **MusicBrainz** | [DiggerMan artist record](https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503) |
+| **Africa Music World** | [DiggerMan artist profile — 25 releases / 68 tracks](https://riddimsworld.com/africa/artist/diggerman/) |
 | **Brand Site** | [https://diggerman.my.canva.site/diggerman](https://diggerman.my.canva.site/diggerman) |
 | **Riverlea West Archive** | [https://diggerman.my.canva.site/diggerman-riverlea-west-archive](https://diggerman.my.canva.site/diggerman-riverlea-west-archive) |
 | **Instagram** | [https://www.instagram.com/nhlakanipho_phakathi](https://www.instagram.com/nhlakanipho_phakathi) |
@@ -37,6 +38,13 @@
 ## Discography Highlights
 
 The current Press Kit catalogue includes **Genesis Flow**, **Fairy Tales (1.0)**, **Riverlea Ext 9 (1.0)**, **Night Life EP**, **Sky**, **The Return Of Uncle Tom**, **Uncle Tom**, and **King Julius**.
+
+
+## Catalogue reference — editor-confirmed 17 December 2026
+
+Africa Music World confirmed that DiggerMan's public artist profile now lists **25 releases and 68 tracks**. The 25 figure counts release groups (singles, EPs and albums), not individual tracks. The platform's editor confirmed that the Official Hub is the single website link allowed per artist; the Hub already connects visitors to the Media Press Kit and Riverlea West Archive.
+
+The profile's genre labels follow release/store metadata. The artist confirmed that the current mapping should remain unchanged and that **Earth Child (1.0)** should retain its **Christian/Gospel** classification.
 
 ## About
 
