@@ -110,3 +110,28 @@ Execution record: https://github.com/kingpinpkaytee-dot/kingpinpkaytee-dot.githu
 IndexNow notification: complete — 7/7 routes preflighted and both host requests returned HTTP 200.
 Google Search Console: intentionally left to the owner; no GSC action was performed in this run.
 Crawl, index and ranking outcomes: pending independent search-engine reporting.
+
+
+## 8. Music In Africa artist directory profile — 19 December 2026
+
+The DiggerMan profile is publicly reachable in Music In Africa's Artists & Industry directory:
+
+- Profile: https://musicinafrica.net/directory/diggerman/
+- Directory classification shown on the page: Artists.
+- The page identifies DiggerMan as a South African independent artist and references The Kingpin Entertainment Pty Ltd and the Riverlea West Archive.
+- The profile is treated as an additional external artist-directory reference. It does not replace the canonical Official Hub or the existing Africa Music World/Riddims World backlink.
+
+### Network integration
+
+The Music In Africa profile URL has been added to the central `diggerman-entity-profile.json` record as a `sameAs` reference and a `subjectOf` WebPage. The same external identity reference is being added to the six existing public network pages, alongside their existing Africa Music World references. No second publisher website link is requested or substituted; the canonical publisher-facing website remains the Official Hub.
+
+### Latest owner-reported Phase 16 status — 19 December 2026
+
+- Sitemap submissions: 4/4 successful (100%).
+- Google Search Console Request Indexing: 4/4 successful (100%).
+- Combined submission actions: 8/8 successful (100%).
+- Owner-reported potential crawling, indexing and ranking confidence: 100%.
+- Owner-reported evaluated Phase 16 SEO submission completion: 100%.
+- Overall Phase 16 project completion: 50% — progressing / in progress.
+
+These percentages are project tracking and successful submission records. They are not independent proof that all pages have been crawled, indexed or ranked.
