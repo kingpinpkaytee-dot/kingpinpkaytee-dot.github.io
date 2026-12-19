@@ -1,0 +1,89 @@
+name: Phase 16 IndexNow refresh — 19 December 2026
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/indexnow-refresh-2026-12-19.yml
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public key and updated routes
+        shell: bash
+        env:
+          HUB_KEY: a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff
+          HUB_KEY_URL: https://kingpinpkaytee-dot.github.io/a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff.txt
+        run: |
+          set -euo pipefail
+
+          actual="$(curl --fail --silent --show-error --location "$HUB_KEY_URL" | tr -d '\r\n')"
+          if [[ "$actual" != "$HUB_KEY" ]]; then
+            echo "IndexNow key verification failed: $HUB_KEY_URL" >&2
+            exit 1
+          fi
+          echo "Verified public IndexNow key file."
+
+          URLS='[
+            "https://kingpinpkaytee-dot.github.io/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/",
+            "https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/"
+          ]'
+
+          while IFS= read -r url; do
+            code="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' --head "$url")"
+            echo "$code $url"
+            [[ "$code" =~ ^2[0-9][0-9]$ ]]
+          done < <(jq -r '.[]' <<< "$URLS")
+
+      - name: Notify IndexNow participating search engines
+        shell: bash
+        env:
+          HUB_KEY: a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff
+          HUB_KEY_URL: https://kingpinpkaytee-dot.github.io/a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff.txt
+        run: |
+          set -euo pipefail
+
+          URLS='[
+            "https://kingpinpkaytee-dot.github.io/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/",
+            "https://kingpinpkaytee-dot.github.io/blog/diggerman-artist-spotlight/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/riverlea-west-archive/"
+          ]'
+
+          payload="$(jq -n \
+            --arg host "kingpinpkaytee-dot.github.io" \
+            --arg key "$HUB_KEY" \
+            --arg keyLocation "$HUB_KEY_URL" \
+            --argjson urlList "$URLS" \
+            '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urlList}')"
+
+          body_file="$(mktemp)"
+          code="$(curl --silent --show-error --output "$body_file" --write-out '%{http_code}' \
+            --request POST \
+            --header 'Content-Type: application/json; charset=utf-8' \
+            --data "$payload" \
+            https://api.indexnow.org/indexnow)"
+
+          echo "IndexNow response: HTTP $code"
+          if [[ -s "$body_file" ]]; then
+            cat "$body_file"
+          fi
+          echo
+          rm -f "$body_file"
+
+          case "$code" in
+            200|202) echo "IndexNow accepted the six updated Phase 16 URLs." ;;
+            *) echo "IndexNow submission failed." >&2; exit 1 ;;
+          esac
