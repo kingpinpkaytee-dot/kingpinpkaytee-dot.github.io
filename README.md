@@ -26,6 +26,7 @@
 | **MusicBrainz** | [DiggerMan artist record](https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503) |
 | **Africa Music World** | [DiggerMan artist profile — 25 releases / 68 tracks](https://riddimsworld.com/africa/artist/diggerman/) |
 | **Music In Africa** | [DiggerMan artist directory profile](https://musicinafrica.net/directory/diggerman/) |
+| **HearThis.at** | [DiggerMan artist profile](https://hearthis.at/diggerman/) |
 | **Brand Site** | [https://diggerman.my.canva.site/diggerman](https://diggerman.my.canva.site/diggerman) |
 | **Riverlea West Archive** | [https://diggerman.my.canva.site/diggerman-riverlea-west-archive](https://diggerman.my.canva.site/diggerman-riverlea-west-archive) |
 | **Instagram** | [https://www.instagram.com/nhlakanipho_phakathi](https://www.instagram.com/nhlakanipho_phakathi) |
