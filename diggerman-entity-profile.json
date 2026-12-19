@@ -44,7 +44,8 @@
     "https://commusicenter.com/m/diggerman",
     "https://www.findglocal.com/ZA/Pongola/942360285829805/DiggerMan",
     "https://riddimsworld.com/africa/artist/diggerman/",
-    "https://musicinafrica.net/directory/diggerman/"
+    "https://musicinafrica.net/directory/diggerman/",
+    "https://hearthis.at/diggerman/"
   ],
   "parentOrganization": {
     "@type": "Organization",
@@ -79,6 +80,12 @@
       "@id": "https://musicinafrica.net/directory/diggerman/#webpage",
       "url": "https://musicinafrica.net/directory/diggerman/",
       "name": "DiggerMan artist directory profile — Music In Africa"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://hearthis.at/diggerman/#webpage",
+      "url": "https://hearthis.at/diggerman/",
+      "name": "DiggerMan artist profile — HearThis.at"
     }
   ],
   "member": {
