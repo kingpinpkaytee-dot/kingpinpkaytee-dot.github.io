@@ -145,4 +145,43 @@ These percentages are project tracking and successful submission records. They a
 - Cards are integrated across the six public network pages: Main Official Hub, Artist Spotlight, DiggerMan Official Website, Media Press Kit, The Kingpin Entertainment, and Riverlea West Archive.
 - HearThis.at is added to the MusicGroup `sameAs` structured data on those pages and to the central entity record as `sameAs` and `subjectOf`.
 - The canonical Official Hub and existing Africa Music World/Music In Africa profile references are retained. No duplicate profile cards are intended.
-- Publication confirmation is pending the GitHub Pages workflow results; source commits alone do not establish deployment or indexing.
+- Publication confirmed on 19 December 2026: the GitHub Pages deployment workflows succeeded for all four repositories after the six-page profile-card changes. The subsequent sitemap refresh deployments also succeeded for all four repositories. Successful deployment confirms publication through GitHub Pages; it does not prove search-engine indexing.
+
+
+## 10. Final deployment, public checks and IndexNow refresh — 19 December 2026
+
+### Deployment confirmation
+
+All four GitHub Pages repositories completed successful deployments for the profile-card and metadata updates, and all four completed successful deployments for the sitemap refreshes:
+
+- Main Official Hub + Artist Spotlight repository: sitemap deployment run `50533617381` succeeded.
+- DiggerMan Official Website: sitemap deployment run `50533620709` succeeded.
+- DiggerMan Media Press Kit: sitemap deployment run `50533623331` succeeded.
+- The Kingpin Entertainment + Riverlea West Archive: sitemap deployment run `50533626950` succeeded.
+
+The six source pages were read back from the default branches. Each retained a unique page title, description, canonical URL, robots directive, Open Graph and Twitter metadata, JSON-LD structured data, one primary H1, declared English-South-African language, images with alt text, and both white-background artist profile links.
+
+### Public destination checks
+
+- Public page retrieval confirmed the HearThis.at and Music In Africa profile links on the Official Hub, Media Press Kit and Artist Spotlight.
+- HearThis.at profile: https://hearthis.at/diggerman/ — publicly reachable.
+- Music In Africa profile: https://musicinafrica.net/directory/diggerman/ — publicly reachable.
+- Africa Music World artist page: https://riddimsworld.com/africa/artist/diggerman/ — publicly reachable and retains the Official Hub as its single website destination.
+- Public search/retrieval tools surfaced the Music In Africa artist directory entry and Africa Music World artist listing. This is supporting discovery evidence only; it is not a Google Search Console status or proof of Google indexing.
+
+### IndexNow notification
+
+A one-time GitHub Actions workflow was committed at `.github/workflows/indexnow-refresh-2026-12-19.yml` (commit `35d9620d9c2545d3e39358043dd0db3b0d9c6d48`). It was limited to the six updated GitHub Pages URLs. It verified the host key and required a successful 2xx preflight response for every target URL before submission.
+
+- Workflow run: https://github.com/kingpinpkaytee-dot/kingpinpkaytee-dot.github.io/actions/runs/50534262940
+- Preflight: completed successfully for the key file and all six target routes.
+- IndexNow notification job: completed successfully. The workflow accepts only HTTP 200 or 202 from the IndexNow endpoint.
+- Submitted set: Official Hub, DiggerMan Official Website, Media Press Kit, Artist Spotlight, The Kingpin Entertainment and Riverlea West Archive.
+- The unchanged Artist Frequency portal was deliberately excluded from this refresh.
+- IndexNow is a participating-search-engine discovery notification, not proof of crawl, indexing or ranking. Google does not participate in IndexNow.
+
+Google Search Console remains owner-operated. No GSC inspection or request-indexing action was performed in this operation.
+
+### Phase 16 status boundary
+
+The six-page technical audit is 100% passed for the checks listed above, and the deployment plus IndexNow notification steps are complete. The owner-reported overall Phase 16 project progress remains **50% — progressing**. The 100% technical audit/notification state must not be reported as 100% overall Phase 16 completion or as a 100% Google-indexing/ranking result.
