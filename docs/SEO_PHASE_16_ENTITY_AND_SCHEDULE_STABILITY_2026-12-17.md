@@ -135,3 +135,14 @@ The Music In Africa profile URL has been added to the central `diggerman-entity-
 - Overall Phase 16 project completion: 50% — progressing / in progress.
 
 These percentages are project tracking and successful submission records. They are not independent proof that all pages have been crawled, indexed or ranked.
+
+
+## 9. HearThis.at profile and white-background profile cards — 19 December 2026
+
+- New DiggerMan profile: https://hearthis.at/diggerman/
+- Existing Music In Africa profile: https://musicinafrica.net/directory/diggerman/
+- Both links are rendered as dedicated white-background profile cards with dark readable text, gold accent border, visible title and description, responsive sizing, keyboard focus styling, and reduced-motion support.
+- Cards are integrated across the six public network pages: Main Official Hub, Artist Spotlight, DiggerMan Official Website, Media Press Kit, The Kingpin Entertainment, and Riverlea West Archive.
+- HearThis.at is added to the MusicGroup `sameAs` structured data on those pages and to the central entity record as `sameAs` and `subjectOf`.
+- The canonical Official Hub and existing Africa Music World/Music In Africa profile references are retained. No duplicate profile cards are intended.
+- Publication confirmation is pending the GitHub Pages workflow results; source commits alone do not establish deployment or indexing.
