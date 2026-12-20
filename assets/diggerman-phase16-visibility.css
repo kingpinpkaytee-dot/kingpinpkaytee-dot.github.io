@@ -19,32 +19,20 @@ html {
 body {
   background: transparent !important;
   background-color: transparent !important;
-  color: var(--dg-white-glass) !important;
-  -webkit-text-fill-color: var(--dg-white-glass);
 }
-/* Approved Hub treatment: translucent white lettering on the image background. */
-body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,.notice,.breadcrumbs,.eyebrow) {
-  color: var(--dg-white-glass) !important;
-  -webkit-text-fill-color: var(--dg-white-glass) !important;
-  text-shadow: var(--dg-text-shadow);
-}
-body :is(span,strong,em,b,i,a,td,th,caption,summary,button) {
-  color: var(--dg-white-glass) !important;
-  -webkit-text-fill-color: var(--dg-white-glass) !important;
-  text-shadow: var(--dg-text-shadow);
-}
+/* Typography is owned by each page section. Never force one text colour across light and dark surfaces. */
 body :is(a,.nav a,.top a,.btn,.button) { text-shadow: 0 1px 3px rgba(0,0,0,.48); }
 body :is(a[href*="spotify"],a[href*="tidal"],a[href*="apple"],a[href*="deezer"],a[href*="amazon"],a[href*="youtube"],a[href*="shazam"],a[href*="qobuz"],a[href*="soundcloud"]) {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 /* Restore crisp ink only on deliberate light cards, tables and link tiles. Dark feature, panel, opportunity, hero and section surfaces keep their native light text. */
-:is(.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.smart-card,.artist-profile,.genre-card,.search-card,.media-card,.video-section,.identity-card,.note,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) {
+:is(.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.smart-card,.artist-profile,.genre-card,.search-card,.media-card,.video-section,.note,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) {
   color: #172033 !important;
   -webkit-text-fill-color: #172033 !important;
   text-shadow: none !important;
 }
-:is(.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.smart-card,.artist-profile,.genre-card,.search-card,.media-card,.video-section,.identity-card,.note,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,span,strong,em,b,i,a,td,th,caption,summary,button) {
+:is(.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.smart-card,.artist-profile,.genre-card,.search-card,.media-card,.video-section,.note,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,span,strong,em,b,i,a,td,th,caption,summary,button) {
   color: #172033 !important;
   -webkit-text-fill-color: #172033 !important;
   text-shadow: none !important;
