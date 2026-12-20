@@ -113,11 +113,13 @@
 
   function isNetworkPage() {
     const host = (window.location.hostname || "").toLowerCase();
-    const path = (window.location.pathname || "/").replace(/\/+$/, "/");
+    const path = window.location.pathname || "/";
     if (host === "global-music-submission-portal.pages.dev") {
       return path === "/" || path === "/sitemap.html";
     }
-    return host === "kingpinpkaytee-dot.github.io" && NETWORK_PATHS.has(path);
+    const isTrackPage = host === "kingpinpkaytee-dot.github.io" &&
+      path.startsWith("/diggerman-site/music/tracks/");
+    return host === "kingpinpkaytee-dot.github.io" && (NETWORK_PATHS.has(path) || isTrackPage);
   }
 
   function canonicalUrl(raw) {
@@ -144,22 +146,27 @@
     if (!u || !anchor) return false;
     const host = u.hostname.replace(/^www\./, "").toLowerCase();
     const path = u.pathname || "/";
-    if (/\.(?:png|jpe?g|webp|gif|svg|mp4|pdf|zip)$/i.test(path)) return false;
-    if (/\/music\/tracks\//i.test(path)) return false; // Track pages already appear as catalogue entries.
-    if (/^\/artist\//i.test(path) === false && host === "open.spotify.com" && /\/(?:album|track|playlist)\//i.test(path)) return false;
-    if (/\/search\/?$/i.test(path) || /\/(?:faq|api)\//i.test(path)) return false;
-    if (host === "hearthis.at" && /\/faq\//i.test(path)) return false;
+    const isTrackPage = window.location.hostname === "kingpinpkaytee-dot.github.io" &&
+      window.location.pathname.startsWith("/diggerman-site/music/tracks/");
+    const lowerPath = path.toLowerCase();
+    const isAsset = [".png",".jpg",".jpeg",".webp",".gif",".svg",".mp4",".pdf",".zip"].some(ext => lowerPath.endsWith(ext));
+    const isSearchPath = lowerPath === "/search" || lowerPath.startsWith("/search/");
+
+    if (isAsset) return false;
+    if (lowerPath.includes("/music/tracks/")) return false; // Internal catalogue track pages are not outbound destinations.
+    if ((!isTrackPage && isSearchPath) || lowerPath.includes("/faq/") || lowerPath.includes("/api/")) return false;
     if (host === "app.hearthis.at") return false;
     if (host === "supabase.com" || host === "dashboard.paystack.com") return false;
+
     if (host === "global-music-submission-portal.pages.dev") return true;
     if (host === "kingpinpkaytee-dot.github.io") return true;
-    if (host === "hearthis.at") return /\/diggerman\/?$|\/set\/568999-11662975\/podcast\/?$/i.test(path) || /\/set\//i.test(path);
-    if (host === "open.spotify.com") return /\/artist\//i.test(path);
-    if (host === "music.apple.com") return /\/artist\//i.test(path) || /\/search/i.test(path);
-    if (host === "music.youtube.com") return /\/channel\//i.test(path);
+    if (host === "hearthis.at") return lowerPath.includes("/diggerman") || lowerPath.includes("/set/568999-11662975/podcast") || lowerPath.includes("/set/");
+    if (host === "open.spotify.com") return path.startsWith("/artist/") || (isTrackPage && path.startsWith("/track/"));
+    if (host === "music.apple.com") return path.startsWith("/za/artist/") || (isTrackPage && lowerPath.includes("/search"));
+    if (host === "music.youtube.com") return lowerPath.includes("/channel/") || (isTrackPage && lowerPath.includes("/search"));
     if (host === "deezer.com" || host === "link.deezer.com") return true;
-    if (host === "tidal.com" || host === "listen.tidal.com") return /\/artist\//i.test(path) || /\/search/i.test(path);
-    if (host === "amazon.com" || host === "music.amazon.com") return /\/music\/player\/artists\//i.test(path) || /\/search/i.test(path);
+    if (host === "tidal.com" || host === "listen.tidal.com") return lowerPath.includes("/artist/") || (isTrackPage && lowerPath.includes("/search"));
+    if (host === "amazon.com" || host === "music.amazon.com") return lowerPath.includes("/music/player/artists/") || (isTrackPage && lowerPath.includes("/search"));
     if (host === "qobuz.com" || host === "shazam.com") return true;
     if (host === "ffm.to" || host === "promocards.byspotify.com") return true;
     if (host === "riddimsworld.com" || host === "musicinafrica.net" || host === "songstats.com" ||
