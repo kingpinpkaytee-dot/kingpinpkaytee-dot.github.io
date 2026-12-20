@@ -1,4 +1,4 @@
-/* DiggerMan Phase 16 — HearThis Mix/RSS and complete link-card audit directory. */
+/* DiggerMan Phase 16 — public HearThis podcast/RSS discovery and network promotion. */
 (() => {
   "use strict";
   const FEED_URL = "https://hearthis.at/set/568999-11662975/podcast/";
@@ -6,7 +6,7 @@
   const MIX_PAGE = "https://kingpinpkaytee-dot.github.io/diggerman-site/mixes/diggerman-mix-2026/";
   const CATALOGUE = "https://kingpinpkaytee-dot.github.io/diggerman-site/music/";
   const SMARTLINKS = "https://kingpinpkaytee-dot.github.io/diggerman-site/promotions/celestial-smartlinks/";
-  const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1390";
+  const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1400";
   const TEAM_CHECKED_URLS = new Set([
     "https://riddimsworld.com/africa/artist/diggerman/",
     "https://musicinafrica.net/directory/diggerman/",
@@ -94,13 +94,13 @@
       : '<div class="dg-mix-frame-wrap"><iframe scrolling="no" id="hearthis_at_set_568999_network" width="100%" height="350" src="' + EMBED_URL + '" title="DiggerMan Mix 2026 — HearThis audio player" loading="lazy" allow="autoplay; web-share; clipboard-write"></iframe></div>';
     feature.innerHTML =
       '<p class="dg-mix-aliases">OFFICIAL DIGGERMAN AUDIO FEATURE · 2026</p>' +
-      '<h2 id="dg-mix-rss-title">DiggerMan Mix 2026 — Listen &amp; Subscribe</h2>' +
-      '<p><strong>DiggerMan</strong> is the recording-artist identity associated with Dico Dube, Dico Phakathi, Dico Nhlakanipho Dube and Dico Nhlakanipho Phakathi.</p>' +
+      '<h2 id="dg-mix-rss-title">DiggerMan Podcast &amp; RSS — Mix 2026</h2>' +
+      '<p><strong>DiggerMan</strong> is the recording-artist identity associated with Dico Dube, Dico Phakathi, Dico Nhlakanipho Dube and Dico Nhlakanipho Phakathi. Listen to the official Mix 2026 set and subscribe to its public HearThis RSS feed from any compatible podcast app.</p>' +
       player +
-      '<p class="dg-mix-footnote">The HearThis Set has its own podcast/RSS feed. Open the feed link to view episodes or copy the address into a compatible podcast app.</p>' +
+      '<p class="dg-mix-footnote">The public HearThis podcast feed is live and carries DiggerMan audio episodes. Open it to browse the current episode list or copy the RSS address into a compatible podcast app to subscribe.</p>' +
       '<div class="dg-mix-links">' +
-        '<a class="dg-mix-rss" href="' + FEED_URL + '" target="_blank" rel="noopener noreferrer">Podcast Episodes &amp; RSS Feed ↗</a>' +
-        '<a href="' + MIX_PAGE + '">Dedicated Mix Page ↗</a>' +
+        '<a class="dg-mix-rss" href="' + FEED_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Open the official DiggerMan Mix 2026 podcast episodes and RSS feed">Subscribe to Podcast / RSS ↗</a>' +
+        '<a href="' + MIX_PAGE + '">Dedicated Mix &amp; Podcast Page ↗</a>' +
         '<a href="' + CATALOGUE + '">68-track Music Catalogue ↗</a>' +
         '<a href="' + SMARTLINKS + '">Official DiggerMan SmartLinks ↗</a>' +
         '<a href="https://hearthis.at/diggerman/">HearThis Artist Profile ↗</a>' +
@@ -413,13 +413,9 @@
   }
 
   function init() {
+    if (!isNetworkPage()) return;
     addHeadReferences();
     addMixFeature();
-    if (isNetworkPage()) {
-      addLinkDirectory();
-      window.setTimeout(addLinkDirectory, 750);
-      window.setTimeout(addLinkDirectory, 1800);
-    }
   }
 
   if (document.readyState === "loading") {
