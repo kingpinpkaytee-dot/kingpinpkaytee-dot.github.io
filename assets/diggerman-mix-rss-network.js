@@ -7,6 +7,38 @@
   const CATALOGUE = "https://kingpinpkaytee-dot.github.io/diggerman-site/music/";
   const SMARTLINKS = "https://kingpinpkaytee-dot.github.io/diggerman-site/promotions/celestial-smartlinks/";
   const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css";
+  const TEAM_CHECKED_URLS = new Set([
+    "https://riddimsworld.com/africa/artist/diggerman/",
+    "https://musicinafrica.net/directory/diggerman/",
+    "https://hearthis.at/diggerman/",
+    "https://songstats.com/artist/fic8756h/diggerman/",
+    "https://open.spotify.com/artist/7fSMDP0eWrFwYol9Vye2Ty",
+    "https://caribsocial.net/artist/diggerman",
+    "https://www.linkedin.com/in/kingpin-pkaytee-970036393/",
+    "https://soundcloud.com/diggerman-768471594",
+    "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503",
+    "https://www.submitmusic.ca/artist/diggerman/",
+    "https://www.facebook.com/nhlakaniphodube23",
+    "https://www.facebook.com/DicoNhlakaniphoPhakathi",
+    "https://discord.com/channels/1573869103456845924/1573869105851932700",
+    "https://www.reddit.com/user/Massive_Actuary_5810/",
+    "https://www.shazam.com/artist/diggerman/6791728105",
+    "https://link.deezer.com/s/358qxUdWf7zazSid2Cd6o",
+    "https://music.youtube.com/channel/UCwnuf4hPtc7vdTxVhSFxEAg",
+    "https://music.apple.com/za/artist/diggerman/6791728105",
+    "https://tidal.com/artist/82818606/u",
+    "https://www.amazon.com/music/player/artists/B0H953NGWZ/diggerman",
+    "https://www.qobuz.com/ca-en/interpreter/diggerman/34494654",
+    "https://commusicenter.com/m/diggerman",
+    "https://www.findglocal.com/ZA/Pongola/942360285829805/DiggerMan",
+    "https://www.instagram.com/nhlakanipho_phakathi/",
+    "https://www.threads.net/@nhlakanipho_phakathi/",
+    "https://www.tiktok.com/@dico_nhlakaniphophakathi/",
+    "https://x.com/KPkaytee1346/",
+    "https://global-music-submission-portal.pages.dev/",
+    "https://promocards.byspotify.com/api/share/2cd6b32c-b025-4fd7-a4d1-22992267d033"
+  ]);
+
 
   const NETWORK_PATHS = new Set([
     "/",
@@ -157,8 +189,8 @@
     return desc.slice(0,145);
   }
 
-  function hasTeamCheck(a) {
-    return a.getAttribute("data-team-checked") === "true" ||
+  function hasTeamCheck(a, url) {
+    return TEAM_CHECKED_URLS.has(url) || a.getAttribute("data-team-checked") === "true" ||
       !!a.querySelector(".team-link-check,.dg-identity-reference-check,.dg-discovery-team-check") ||
       /Destination URL checked by The Kingpin Entertainment team/i.test(a.getAttribute("title") || "");
   }
@@ -276,7 +308,7 @@
       if (parsed.hostname === "hearthis.at" && parsed.pathname.includes("podcast")) label="DiggerMan Mix 2026 Podcast & RSS Feed";
       const description=getDescription(a,label);
       const logoSource=getLogoNode(a);
-      const checked=hasTeamCheck(a);
+      const checked=hasTeamCheck(a,url);
       const oldItem=links.get(url);
       if(!oldItem) {
         links.set(url,{
