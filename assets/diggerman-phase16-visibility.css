@@ -724,3 +724,64 @@ html body a.dg-discovery-link:focus-visible {
   outline:2px solid #d5ad3c!important;
   outline-offset:3px!important;
 }
+
+
+/* PHASE 16 UNIVERSAL LINK-CARD FINISH — consistent white cards, dark copy,
+   and recognisable brand marks across every Phase 16 surface. */
+html body a.profile-link-card,
+html body a.team-outbound-link,
+html body a.dg-identity-reference-link,
+html body a.dg-discovery-link,
+html body a.dg-social-link,
+html body a.dg-phase16-link-card,
+html body .dg-public-artist-references a[href^="http"],
+html body .identity-reference-grid a[href^="http"],
+html body .riverlea-dsp-profile-links a[href^="http"],
+html body .links a[href^="http"] {
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  filter:none!important;
+}
+html body a.profile-link-card *,
+html body a.team-outbound-link *,
+html body a.dg-identity-reference-link *,
+html body a.dg-discovery-link *,
+html body a.dg-social-link *,
+html body a.dg-phase16-link-card *,
+html body .dg-public-artist-references a[href^="http"] *,
+html body .identity-reference-grid a[href^="http"] *,
+html body .riverlea-dsp-profile-links a[href^="http"] *,
+html body .links a[href^="http"] * {
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+}
+html body a.profile-link-card :is(.brand-mark,svg),
+html body a.team-outbound-link :is(.brand-mark,svg),
+html body a.dg-identity-reference-link :is(.dg-identity-reference-logo,svg),
+html body a.dg-discovery-link :is(.dg-discovery-mark,svg),
+html body a.dg-social-link :is(.dg-social-logo,svg),
+html body a.dg-phase16-link-card :is(.dg-phase16-card-logo,svg) {
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html body a.dg-phase16-link-card .dg-phase16-card-copy,
+html body a.dg-phase16-link-card .dg-phase16-card-copy * {
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+}
+html body a.team-outbound-link .brand-mark svg,
+html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
+html body a.dg-discovery-link .dg-discovery-mark svg,
+html body a.dg-social-link .dg-social-logo svg {
+  fill:currentColor!important;
+  stroke:currentColor!important;
+}
