@@ -907,3 +907,28 @@ html body a.dg-discovery-link .dg-discovery-copy .dg-discovery-team-check * {
   opacity:1!important;
   text-shadow:none!important;
 }
+
+
+/* Final badge cascade correction. The legacy white-glass rule has ID-level
+   specificity through its :is(...,#contact.section.cta) list. Match body
+   through the same :is() specificity so green destination-check badges win
+   consistently even inside dark hero/footer regions. */
+html :is(body,#contact.section.cta) a.team-outbound-link .brand-copy .team-link-check,
+html :is(body,#contact.section.cta) a.dg-identity-reference-link .dg-identity-reference-copy .dg-identity-reference-check,
+html :is(body,#contact.section.cta) a.dg-discovery-link .dg-discovery-copy .dg-discovery-team-check {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  background:#eaf7ef!important;
+  border:1px solid #b7dfc6!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+html :is(body,#contact.section.cta) a.team-outbound-link .brand-copy .team-link-check *,
+html :is(body,#contact.section.cta) a.dg-identity-reference-link .dg-identity-reference-copy .dg-identity-reference-check *,
+html :is(body,#contact.section.cta) a.dg-discovery-link .dg-discovery-copy .dg-discovery-team-check * {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  stroke:#126b3b!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
