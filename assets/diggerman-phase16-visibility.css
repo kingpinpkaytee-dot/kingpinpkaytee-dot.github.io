@@ -468,3 +468,58 @@ html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="threads"]
 html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="x"]{background:#f1f2f4!important;color:#111827!important}
 html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="musicbrainz"]{background:#fff0fa!important;color:#BA478F!important}
 html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="linkedin"]{background:#edf5ff!important;color:#0A66C2!important}
+
+
+/* FINAL ICON CONTRAST CORRECTION — the page-wide white-glass text-fill must never bleed into logo glyphs. */
+html body #dg-phase16-link-directory .dg-phase16-card-logo,
+html body #dg-phase16-link-directory .dg-phase16-card-logo * {
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg path,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg circle,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg rect,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg polygon,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg use {
+  color: inherit !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg [fill="none"],
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg [fill="transparent"] {
+  fill: none !important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg [stroke="none"] {
+  stroke: none !important;
+}
+/* Legacy brand/identity/discovery logos: keep the native platform glyph treatment visible
+   while preventing the white-glass text-fill from flattening light-background logo tiles. */
+html body a.team-outbound-link .brand-mark,
+html body a.dg-identity-reference-link .dg-identity-reference-logo,
+html body a.dg-discovery-link .dg-discovery-mark {
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
+html body a.team-outbound-link .brand-mark svg,
+html body a.team-outbound-link .brand-mark svg *,
+html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
+html body a.dg-identity-reference-link .dg-identity-reference-logo svg *,
+html body a.dg-discovery-link .dg-discovery-mark svg,
+html body a.dg-discovery-link .dg-discovery-mark svg * {
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
