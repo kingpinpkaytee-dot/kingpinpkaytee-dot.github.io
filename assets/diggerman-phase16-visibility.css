@@ -932,3 +932,39 @@ html :is(body,#contact.section.cta) a.dg-discovery-link .dg-discovery-copy .dg-d
   opacity:1!important;
   text-shadow:none!important;
 }
+
+
+/* Discovery logo glyph visibility: some source marks are live text rather than SVG.
+   Apply each mark's authored ink colour to text-fill as well as normal colour. */
+html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link .dg-discovery-mark,
+html :is(body,#contact.section.cta) .dg-public-artist-references .dg-identity-reference-logo,
+html :is(body,#contact.section.cta) a.team-outbound-link .brand-mark,
+html :is(body,#contact.section.cta) .dg-social-dashboard .dg-social-logo {
+  -webkit-text-fill-color:currentColor!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link--lastfm .dg-discovery-mark {
+  color:#c8102e!important;
+  -webkit-text-fill-color:#c8102e!important;
+  background:#ffe4e8!important;
+  font-weight:900!important;
+}
+html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link--senscritique .dg-discovery-mark {
+  color:#7653c7!important;
+  -webkit-text-fill-color:#7653c7!important;
+  background:#eee7ff!important;
+  font-weight:900!important;
+}
+html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link--bluesky .dg-discovery-mark {
+  color:#0876d1!important;
+  -webkit-text-fill-color:#0876d1!important;
+  background:#e5f2ff!important;
+}
+html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link--artistlauncher .dg-discovery-mark {
+  color:#a7791e!important;
+  -webkit-text-fill-color:#a7791e!important;
+  background:#fff4d4!important;
+}
