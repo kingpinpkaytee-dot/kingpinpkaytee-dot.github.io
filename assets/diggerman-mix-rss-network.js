@@ -166,7 +166,7 @@
         host === "caribsocial.net" || host === "linkedin.com" || host === "soundcloud.com" ||
         host === "musicbrainz.org" || host === "submitmusic.ca" || host === "discord.com" ||
         host === "reddit.com" || host === "commusicenter.com" || host === "findglocal.com" ||
-        host === "artistlauncher.com" || host === "bsky.app" || host === "threads.net" ||
+        host === "artistlauncher.com" || host === "app.artistlauncher.com" || host === "bsky.app" || host === "threads.net" ||
         host === "instagram.com" || host === "tiktok.com" || host === "x.com" || host === "wa.me" ||
         host === "facebook.com" || host === "last.fm" || host === "senscritique.com" ||
         host === "iheart.com" || host === "saha.org.za" || host === "wits.ac.za" ||
