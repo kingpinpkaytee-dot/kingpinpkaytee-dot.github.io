@@ -86,6 +86,9 @@
     if (!document.body || document.getElementById("diggerman-mix-rss-widget")) return;
     const existingPlayer = document.getElementById("hearthis_at_set_568999") ||
       document.querySelector('iframe[src*="/set/568999/embed/"]');
+    // A page that already contains the official HearThis player has its own
+    // feed information block; do not append a duplicate promotional panel.
+    if (existingPlayer) return;
     const feature = document.createElement("section");
     feature.id = "diggerman-mix-rss-widget";
     feature.setAttribute("aria-labelledby", "dg-mix-rss-title");
