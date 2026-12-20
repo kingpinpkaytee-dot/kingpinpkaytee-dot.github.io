@@ -213,23 +213,26 @@
   }
 
   function brandKey(u) {
-    const h=u.hostname.replace(/^www\\./,"").toLowerCase();
-    if(h==="open.spotify.com")return "spotify";
-    if(h==="music.apple.com")return "applemusic";
-    if(h==="music.youtube.com")return "youtubemusic";
-    if(h==="deezer.com"||h==="link.deezer.com")return "deezer";
-    if(h==="tidal.com"||h==="listen.tidal.com")return "tidal";
-    if(h==="amazon.com"||h==="music.amazon.com")return "amazonmusic";
-    if(h==="qobuz.com")return "qobuz";
-    if(h==="shazam.com")return "shazam";
-    if(h==="soundcloud.com")return "soundcloud";
-    if(h==="facebook.com")return "facebook";
-    if(h==="instagram.com")return "instagram";
-    if(h==="tiktok.com")return "tiktok";
-    if(h==="threads.net")return "threads";
-    if(h==="x.com")return "x";
-    if(h==="linkedin.com")return "linkedin";
-    if(h==="musicbrainz.org")return "musicbrainz";
+    let h = (u.hostname || "").toLowerCase();
+    if (h.startsWith("www.")) h = h.slice(4);
+    if (h === "open.spotify.com" || h === "promocards.byspotify.com") return "spotify";
+    if (h === "music.apple.com") return "applemusic";
+    if (h === "music.youtube.com") return "youtubemusic";
+    if (h === "deezer.com" || h === "link.deezer.com") return "deezer";
+    if (h === "tidal.com" || h === "listen.tidal.com") return "tidal";
+    if (h === "amazon.com" || h === "music.amazon.com") return "amazonmusic";
+    if (h === "qobuz.com") return "qobuz";
+    if (h === "shazam.com") return "shazam";
+    if (h === "soundcloud.com") return "soundcloud";
+    if (h === "facebook.com") return "facebook";
+    if (h === "instagram.com") return "instagram";
+    if (h === "tiktok.com") return "tiktok";
+    if (h === "threads.net" || h === "threads.com") return "threads";
+    if (h === "x.com") return "x";
+    if (h === "linkedin.com") return "linkedin";
+    if (h === "musicbrainz.org") return "musicbrainz";
+    if (h === "discord.com") return "discord";
+    if (h === "reddit.com") return "reddit";
     return "";
   }
 
