@@ -1,6 +1,6 @@
 /* Shared social footer — DiggerMan / The Kingpin */
 (()=>{"use strict";
-const dgPhase16Css="https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1045";
+const dgPhase16Css="https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1115";
 const dgPhase16Js="https://kingpinpkaytee-dot.github.io/assets/diggerman-mix-rss-network.js?v=20261220-1020";
 if(document.head&&!document.querySelector('link[data-dg-phase16-visibility="true"]')){
  const link=document.createElement("link");
