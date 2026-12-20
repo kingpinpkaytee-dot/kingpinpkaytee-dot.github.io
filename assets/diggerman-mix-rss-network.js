@@ -1,4 +1,4 @@
-/* DiggerMan Mix 2026 — shared Phase 16 embed and podcast/RSS feature. */
+/* DiggerMan Phase 16 — HearThis Mix/RSS and complete link-card audit directory. */
 (() => {
   "use strict";
   const FEED_URL = "https://hearthis.at/set/568999-11662975/podcast/";
@@ -7,6 +7,25 @@
   const CATALOGUE = "https://kingpinpkaytee-dot.github.io/diggerman-site/music/";
   const SMARTLINKS = "https://kingpinpkaytee-dot.github.io/diggerman-site/promotions/celestial-smartlinks/";
   const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css";
+
+  const NETWORK_PATHS = new Set([
+    "/",
+    "/blog/",
+    "/blog/diggerman-artist-spotlight/",
+    "/diggerman-artist-spotlight/",
+    "/diggerman-media-press-kit/",
+    "/diggerman-site/",
+    "/diggerman-site/music/",
+    "/diggerman-site/promotions/celestial-smartlinks/",
+    "/diggerman-site/genres/",
+    "/diggerman-site/gallery/",
+    "/diggerman-site/mixes/diggerman-mix-2026/",
+    "/diggerman-site/sitemap.html",
+    "/thekingpin-entertainment-site/",
+    "/thekingpin-entertainment-site/riverlea-west-archive/",
+    "/thekingpin-entertainment-site/sitemap.html",
+    "/sitemap.html"
+  ]);
 
   function addHeadReferences() {
     if (!document.head) return;
@@ -57,9 +76,281 @@
     else document.body.appendChild(feature);
   }
 
+  function isNetworkPage() {
+    const host = (window.location.hostname || "").toLowerCase();
+    const path = (window.location.pathname || "/").replace(/\/+$/, "/");
+    if (host === "global-music-submission-portal.pages.dev") {
+      return path === "/" || path === "/sitemap.html";
+    }
+    return host === "kingpinpkaytee-dot.github.io" && NETWORK_PATHS.has(path);
+  }
+
+  function canonicalUrl(raw) {
+    try {
+      const u = new URL(raw, window.location.href);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      u.hash = "";
+      u.searchParams.delete("utm_source");
+      u.searchParams.delete("utm_medium");
+      u.searchParams.delete("utm_campaign");
+      if (u.hostname === "threads.com") u.hostname = "www.threads.net";
+      if (u.hostname === "instagram.com") u.hostname = "www.instagram.com";
+      if (u.hostname === "tiktok.com") u.hostname = "www.tiktok.com";
+      if (u.hostname === "facebook.com" && !u.pathname.includes("nhlakanipho.dube.75")) u.hostname = "www.facebook.com";
+      if (u.hostname === "x.com" && u.pathname === "/@KPkaytee1346") u.pathname = "/KPkaytee1346";
+      if (u.pathname.length > 1) u.pathname = u.pathname.replace(/\/+$/, "") + "/";
+      return u.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function shouldIncludeLink(u, anchor) {
+    if (!u || !anchor) return false;
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+    const path = u.pathname || "/";
+    if (/\.(?:png|jpe?g|webp|gif|svg|mp4|pdf|zip)$/i.test(path)) return false;
+    if (/\/music\/tracks\//i.test(path)) return false; // Track pages already appear as catalogue entries.
+    if (/^\/artist\//i.test(path) === false && host === "open.spotify.com" && /\/(?:album|track|playlist)\//i.test(path)) return false;
+    if (/\/search\/?$/i.test(path) || /\/(?:faq|api)\//i.test(path)) return false;
+    if (host === "hearthis.at" && /\/faq\//i.test(path)) return false;
+    if (host === "app.hearthis.at") return false;
+    if (host === "supabase.com" || host === "dashboard.paystack.com") return false;
+    if (host === "global-music-submission-portal.pages.dev") return true;
+    if (host === "kingpinpkaytee-dot.github.io") return true;
+    if (host === "hearthis.at") return /\/diggerman\/?$|\/set\/568999-11662975\/podcast\/?$/i.test(path) || /\/set\//i.test(path);
+    if (host === "open.spotify.com") return /\/artist\//i.test(path);
+    if (host === "music.apple.com") return /\/artist\//i.test(path) || /\/search/i.test(path);
+    if (host === "music.youtube.com") return /\/channel\//i.test(path);
+    if (host === "deezer.com" || host === "link.deezer.com") return true;
+    if (host === "tidal.com" || host === "listen.tidal.com") return /\/artist\//i.test(path) || /\/search/i.test(path);
+    if (host === "amazon.com" || host === "music.amazon.com") return /\/music\/player\/artists\//i.test(path) || /\/search/i.test(path);
+    if (host === "qobuz.com" || host === "shazam.com") return true;
+    if (host === "ffm.to" || host === "promocards.byspotify.com") return true;
+    if (host === "riddimsworld.com" || host === "musicinafrica.net" || host === "songstats.com" ||
+        host === "caribsocial.net" || host === "linkedin.com" || host === "soundcloud.com" ||
+        host === "musicbrainz.org" || host === "submitmusic.ca" || host === "discord.com" ||
+        host === "reddit.com" || host === "commusicenter.com" || host === "findglocal.com" ||
+        host === "artistlauncher.com" || host === "bsky.app" || host === "threads.net" ||
+        host === "instagram.com" || host === "tiktok.com" || host === "x.com" || host === "wa.me" ||
+        host === "facebook.com" || host === "last.fm" || host === "senscritique.com" ||
+        host === "iheart.com" || host === "saha.org.za" || host === "wits.ac.za" ||
+        host === "uj.ac.za" || host === "joburg.org.za" || host === "letssubmit.com") return true;
+    return false;
+  }
+
+  function getAnchorText(a) {
+    const preferred = a.querySelector(".brand-copy strong,.dg-identity-reference-copy strong,.dg-discovery-copy strong,.dg-social-copy strong,.profile-link-card strong,.brand-copy,.dg-identity-reference-copy");
+    let text = preferred ? preferred.textContent : a.textContent;
+    return (text || "").replace(/Team[- ]checked destination/ig,"").replace(/↗/g,"").replace(/\s+/g," ").trim();
+  }
+
+  function getDescription(a, label) {
+    const small = a.querySelector(".brand-copy small,.dg-identity-reference-copy small,.dg-discovery-copy small,.dg-social-copy small,.team-link-check");
+    let desc = small ? small.textContent : "";
+    desc = (desc || "").replace(/Team[- ]checked destination/ig,"").replace(/↗/g,"").replace(/\s+/g," ").trim();
+    if (!desc) {
+      const raw = (a.getAttribute("aria-label") || a.getAttribute("title") || "").trim();
+      desc = raw.replace(/Destination URL checked by The Kingpin Entertainment team\./ig,"").trim();
+    }
+    if (!desc || desc.toLowerCase() === label.toLowerCase()) desc = "Official destination in the DiggerMan Phase 16 identity network.";
+    return desc.slice(0,145);
+  }
+
+  function hasTeamCheck(a) {
+    return a.getAttribute("data-team-checked") === "true" ||
+      !!a.querySelector(".team-link-check,.dg-identity-reference-check,.dg-discovery-team-check") ||
+      /Destination URL checked by The Kingpin Entertainment team/i.test(a.getAttribute("title") || "");
+  }
+
+  function getLogoNode(a) {
+    return a.querySelector(".brand-mark,.dg-identity-reference-logo,.dg-discovery-mark,.dg-social-logo,.legacy-link-icon") ||
+      a.querySelector("svg");
+  }
+
+  function guessMonogram(label, u) {
+    const host = u.hostname.replace(/^www\./,"").split(".")[0];
+    const known = {
+      "open.spotify":"SP","spotify":"SP","music.apple":"AM","apple":"AM","music.youtube":"YM",
+      "youtube":"YT","deezer":"DZ","tidal":"TD","amazon":"AM","qobuz":"QB","shazam":"SZ",
+      "soundcloud":"SC","hearthis":"HT","riddimsworld":"AMW","musicinafrica":"MIA",
+      "musicbrainz":"MB","findglocal":"FG","commusicenter":"CC","artistlauncher":"AL",
+      "global-music-submission-portal":"AF","bsky":"BS","threads":"TH","instagram":"IG",
+      "tiktok":"TT","facebook":"FB","linkedin":"in","discord":"DC","reddit":"RE",
+      "songstats":"SS","caribsocial":"CS","last":"LF","senscritique":"SC","iheart":"iH",
+      "ffm":"♫","wa":"WA","joburg":"CoJ","wits":"W","uj":"UJ","saha":"SAHA"
+    };
+    if (known[host]) return known[host];
+    const words = (label || host).replace(/[^a-z0-9 ]/gi," ").trim().split(/\s+/).filter(Boolean);
+    return words.slice(0,2).map(x=>x[0].toUpperCase()).join("") || "↗";
+  }
+
+  function categoryFor(u) {
+    const h = u.hostname.replace(/^www\./,"").toLowerCase();
+    const p = u.pathname.toLowerCase();
+    if (h === "kingpinpkaytee-dot.github.io" || h === "global-music-submission-portal.pages.dev") return "Official websites &amp; artist pages";
+    if (h === "ffm.to" || h === "promocards.byspotify.com" || p.includes("/podcast")) return "SmartLinks, mixes &amp; podcast";
+    if (["open.spotify.com","music.apple.com","music.youtube.com","deezer.com","tidal.com","listen.tidal.com","amazon.com","music.amazon.com","qobuz.com","shazam.com","soundcloud.com","iheart.com","last.fm"].includes(h)) return "Music &amp; streaming platforms";
+    if (["facebook.com","instagram.com","threads.net","tiktok.com","x.com","wa.me","linkedin.com","discord.com","reddit.com","bsky.app"].includes(h)) return "Social &amp; community";
+    if (["saha.org.za","wits.ac.za","uj.ac.za","joburg.org.za"].includes(h)) return "Riverlea &amp; institutional references";
+    return "Artist profiles, directories &amp; metadata";
+  }
+
+  function buildCard(item) {
+    const a = document.createElement("a");
+    a.className = "dg-phase16-link-card";
+    a.href = item.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", "Open " + item.label + " — DiggerMan network destination");
+
+    const logo = document.createElement("span");
+    logo.className = "dg-phase16-card-logo";
+    logo.setAttribute("aria-hidden","true");
+    if (item.logo) {
+      const copy = item.logo.cloneNode(true);
+      copy.removeAttribute && copy.removeAttribute("id");
+      copy.querySelectorAll && copy.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+      logo.appendChild(copy);
+    } else {
+      logo.textContent = item.monogram;
+    }
+
+    const copy = document.createElement("span");
+    copy.className = "dg-phase16-card-copy";
+    const title = document.createElement("strong");
+    title.textContent = item.label;
+    const desc = document.createElement("small");
+    desc.textContent = item.description;
+    const status = document.createElement("span");
+    status.className = "dg-phase16-card-status" + (item.teamChecked ? " is-team-checked" : "");
+    status.textContent = item.teamChecked ? "Team-checked destination" : "Public destination";
+    copy.append(title,desc,status);
+
+    const arrow = document.createElement("span");
+    arrow.className = "dg-phase16-card-arrow";
+    arrow.setAttribute("aria-hidden","true");
+    arrow.textContent = "↗";
+    a.append(logo,copy,arrow);
+    return a;
+  }
+
+  function addLinkDirectory() {
+    if (!document.body || !isNetworkPage()) return;
+    const old = document.getElementById("dg-phase16-link-directory");
+    if (old) old.remove();
+
+    const links = new Map();
+    document.querySelectorAll("a[href]").forEach(a => {
+      if (a.closest("#dg-phase16-link-directory")) return;
+      const url = canonicalUrl(a.href || a.getAttribute("href"));
+      if (!url) return;
+      let parsed;
+      try { parsed = new URL(url); } catch (_) { return; }
+      if (!shouldIncludeLink(parsed,a)) return;
+
+      let label = getAnchorText(a);
+      if (!label || label.length > 96) {
+        const host = parsed.hostname.replace(/^www\./,"");
+        label = parsed.hostname.includes("hearthis.at") ? "DiggerMan Mix 2026 / HearThis" : host;
+      }
+      if (parsed.hostname === "ffm.to") {
+        const slug=parsed.pathname.split("/").filter(Boolean).pop()||"DiggerMan";
+        const friendly={
+          "celestial-signal":"CELESTIAL SIGNAL SmartLink",
+          "celestial-signal-remake":"CELESTIAL SIGNAL Remake SmartLink",
+          "celestial-frequency-10":"CELESTIAL FREQUENCY SmartLink",
+          "log-drum-supremacy-10":"Log Drum Supremacy SmartLink",
+          "no-limits-10":"No Limits SmartLink",
+          "lights-out-10":"Lights Out SmartLink",
+          "funk-in-the-city-remix-20":"Funk In The City Remix SmartLink",
+          "golden-horizon-10":"Golden Horizon SmartLink",
+          "heartbeat-of-africa-10":"Heartbeat Of Africa SmartLink",
+          "african-night-remix-20":"African Night Remix SmartLink",
+          "running-through-the-lights-10":"Running Through The Lights SmartLink",
+          "dance-with-the-fire-10":"Dance With The Fire SmartLink",
+          "we-are-one-10":"We Are One SmartLink"
+        };
+        label=friendly[slug]||label;
+      }
+      if (parsed.hostname === "hearthis.at" && parsed.pathname.includes("podcast")) label="DiggerMan Mix 2026 Podcast & RSS Feed";
+      const description=getDescription(a,label);
+      const logoSource=getLogoNode(a);
+      const checked=hasTeamCheck(a);
+      const oldItem=links.get(url);
+      if(!oldItem) {
+        links.set(url,{
+          url,label,description,teamChecked:checked,
+          logo:logoSource ? logoSource.cloneNode(true) : null,
+          monogram:guessMonogram(label,parsed)
+        });
+      } else {
+        oldItem.teamChecked=oldItem.teamChecked||checked;
+        if(oldItem.description.startsWith("Official destination") && !description.startsWith("Official destination")) oldItem.description=description;
+        if(!oldItem.logo && logoSource) oldItem.logo=logoSource.cloneNode(true);
+      }
+    });
+
+    if (!links.size) return;
+    const section=document.createElement("section");
+    section.id="dg-phase16-link-directory";
+    section.setAttribute("aria-labelledby","dg-phase16-link-directory-title");
+    const heading=document.createElement("h2");
+    heading.id="dg-phase16-link-directory-title";
+    heading.textContent="DiggerMan Official Link Network";
+    const intro=document.createElement("p");
+    intro.className="dg-phase16-directory-intro";
+    intro.textContent="Every unique official website, artist profile, music destination, social channel and relevant public reference linked from this Phase 16 page is presented below as a visible destination card.";
+    section.append(heading,intro);
+
+    const groups=new Map();
+    links.forEach(item=>{
+      const category=categoryFor(new URL(item.url));
+      if(!groups.has(category))groups.set(category,[]);
+      groups.get(category).push(item);
+    });
+    const order=[
+      "Official websites &amp; artist pages",
+      "Music &amp; streaming platforms",
+      "Artist profiles, directories &amp; metadata",
+      "Social &amp; community",
+      "SmartLinks, mixes &amp; podcast",
+      "Riverlea &amp; institutional references"
+    ];
+    order.forEach(category=>{
+      const items=groups.get(category);
+      if(!items||!items.length)return;
+      const group=document.createElement("div");
+      group.className="dg-phase16-directory-group";
+      const h3=document.createElement("h3");
+      h3.textContent=category.replace(/&amp;/g,"&");
+      const grid=document.createElement("div");
+      grid.className="dg-phase16-card-grid";
+      items.sort((a,b)=>a.label.localeCompare(b.label));
+      items.forEach(item=>grid.appendChild(buildCard(item)));
+      group.append(h3,grid);
+      section.appendChild(group);
+    });
+    const note=document.createElement("p");
+    note.className="dg-phase16-directory-note";
+    note.textContent="A Team-checked destination means The Kingpin Entertainment team checked that URL. It is not a platform-issued verification badge, endorsement or guarantee. Unmarked public destinations are shown as public references.";
+    section.appendChild(note);
+
+    const mix=document.getElementById("diggerman-mix-rss-widget");
+    const footer=document.querySelector("footer");
+    if(mix && mix.parentNode) mix.parentNode.insertBefore(section,mix.nextSibling);
+    else if(footer && footer.parentNode) footer.parentNode.insertBefore(section,footer);
+    else document.body.appendChild(section);
+  }
+
   function init() {
     addHeadReferences();
     addMixFeature();
+    if (isNetworkPage()) {
+      addLinkDirectory();
+      window.setTimeout(addLinkDirectory, 750);
+      window.setTimeout(addLinkDirectory, 1800);
+    }
   }
 
   if (document.readyState === "loading") {

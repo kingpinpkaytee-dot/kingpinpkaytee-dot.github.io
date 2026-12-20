@@ -133,3 +133,305 @@ body :is(a[href*="spotify"],a[href*="tidal"],a[href*="apple"],a[href*="deezer"],
   #diggerman-mix-rss-widget iframe { height:350px; }
 }
 @media(prefers-reduced-motion:reduce) { html { background-attachment:scroll!important; } }
+
+
+/* Phase 16 audit correction — explicit contrast for every existing profile/link card. */
+html body a.profile-link-card,
+html body a.team-outbound-link,
+html body a.dg-identity-reference-link,
+html body a.dg-discovery-link,
+html body a.dg-social-link,
+html body a.link {
+  display:inline-flex!important;
+  align-items:center!important;
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+  border:1px solid #d8dce3!important;
+  border-left:4px solid #d5ad3c!important;
+  border-radius:11px!important;
+  box-shadow:0 5px 16px rgba(8,24,39,.12)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  filter:none!important;
+}
+html body a.profile-link-card *,
+html body a.team-outbound-link *,
+html body a.dg-identity-reference-link *,
+html body a.dg-discovery-link *,
+html body a.dg-social-link *,
+html body a.link * {
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  filter:none!important;
+}
+html body a.profile-link-card .brand-mark,
+html body a.team-outbound-link .brand-mark,
+html body a.dg-identity-reference-link .dg-identity-reference-logo,
+html body a.dg-discovery-link .dg-discovery-mark,
+html body a.dg-social-link .dg-social-logo {
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  border-radius:10px!important;
+  background:#eef2f7!important;
+  color:#27354a!important;
+  -webkit-text-fill-color:currentColor!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+html body a.profile-link-card :is(svg,path),
+html body a.team-outbound-link :is(svg,path),
+html body a.dg-identity-reference-link :is(svg,path),
+html body a.dg-discovery-link :is(svg,path),
+html body a.dg-social-link :is(svg,path) {
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body a.team-outbound-link .team-link-check,
+html body a.dg-identity-reference-link .dg-identity-reference-check,
+html body a.dg-discovery-link .dg-discovery-team-check {
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  margin-top:5px!important;
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  background:#eaf7ef!important;
+  border:1px solid #b9e3c8!important;
+  border-radius:999px!important;
+  padding:3px 7px!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:.01em!important;
+  text-shadow:none!important;
+}
+html body a.team-outbound-link .team-link-check *,
+html body a.dg-identity-reference-link .dg-identity-reference-check *,
+html body a.dg-discovery-link .dg-discovery-team-check * {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  stroke:#126b3b!important;
+  fill:none;
+}
+html body a.team-outbound-link[data-brand="spotify"] .brand-mark {color:#1DB954!important;background:#eaf8ef!important}
+html body a.team-outbound-link[data-brand="applemusic"] .brand-mark {color:#FA243C!important;background:#fff0f2!important}
+html body a.team-outbound-link[data-brand="youtubemusic"] .brand-mark {color:#FF0033!important;background:#fff0f1!important}
+html body a.team-outbound-link[data-brand="deezer"] .brand-mark {color:#7B61FF!important;background:#f1efff!important}
+html body a.team-outbound-link[data-brand="tidal"] .brand-mark {color:#111827!important;background:#eef0f3!important}
+html body a.team-outbound-link[data-brand="amazonmusic"] .brand-mark {color:#00A8E0!important;background:#e9f9ff!important}
+html body a.team-outbound-link[data-brand="qobuz"] .brand-mark {color:#0070EF!important;background:#edf5ff!important}
+html body a.team-outbound-link[data-brand="shazam"] .brand-mark {color:#0088FF!important;background:#eaf4ff!important}
+html body a.team-outbound-link[data-brand="soundcloud"] .brand-mark {color:#FF5500!important;background:#fff1e9!important}
+html body a.team-outbound-link[data-brand="facebook"] .brand-mark {color:#1877F2!important;background:#edf4ff!important}
+html body a.team-outbound-link[data-brand="instagram"] .brand-mark {color:#D62976!important;background:#fff0f7!important}
+html body a.team-outbound-link[data-brand="tiktok"] .brand-mark {color:#111827!important;background:#eefcff!important}
+html body a.team-outbound-link[data-brand="threads"] .brand-mark,
+html body a.team-outbound-link[data-brand="x"] .brand-mark {color:#111827!important;background:#f1f2f4!important}
+html body a.team-outbound-link[data-brand="musicbrainz"] .brand-mark {color:#BA478F!important;background:#fff0fa!important}
+html body a.team-outbound-link[data-brand="linkedin"] .brand-mark {color:#0A66C2!important;background:#edf5ff!important}
+html body a.team-outbound-link[data-brand="discord"] .brand-mark {color:#5865F2!important;background:#f0f1ff!important}
+html body a.team-outbound-link[data-brand="reddit"] .brand-mark {color:#FF4500!important;background:#fff1eb!important}
+
+/* Complete, page-specific destination-card directory for Phase 16. */
+html body #dg-phase16-link-directory {
+  box-sizing:border-box!important;
+  width:min(1160px,calc(100% - 32px))!important;
+  margin:34px auto 30px!important;
+  padding:clamp(18px,3vw,28px)!important;
+  border:1px solid rgba(225,184,78,.62)!important;
+  border-top:3px solid #d5ad3c!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(5,13,27,.96),rgba(16,24,39,.94))!important;
+  box-shadow:0 16px 44px rgba(0,0,0,.30)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  backdrop-filter:blur(8px);
+}
+html body #dg-phase16-link-directory h2 {
+  margin:0 0 7px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-bottom:1px solid rgba(213,173,60,.55)!important;
+  padding-bottom:12px!important;
+  font-size:clamp(1.35rem,3vw,2rem)!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-directory-intro,
+html body #dg-phase16-link-directory .dg-phase16-directory-note {
+  margin:8px 0 18px!important;
+  color:#e7edf5!important;
+  -webkit-text-fill-color:#e7edf5!important;
+  font-size:.9rem!important;
+  line-height:1.55!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-directory-group {margin:22px 0 0!important}
+html body #dg-phase16-link-directory .dg-phase16-directory-group h3 {
+  margin:0 0 12px!important;
+  color:#f2d58d!important;
+  -webkit-text-fill-color:#f2d58d!important;
+  font-size:1rem!important;
+  letter-spacing:.03em!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-grid {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+html body #dg-phase16-link-directory a.dg-phase16-link-card {
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:94px!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:13px 14px!important;
+  margin:0!important;
+  border:1px solid #d7dfe8!important;
+  border-left:4px solid #d5ad3c!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#152238!important;
+  -webkit-text-fill-color:#152238!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.13)!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease!important;
+}
+html body #dg-phase16-link-directory a.dg-phase16-link-card:hover,
+html body #dg-phase16-link-directory a.dg-phase16-link-card:focus-visible {
+  transform:translateY(-2px)!important;
+  border-color:#d5ad3c!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.19)!important;
+  outline:2px solid #d5ad3c!important;
+  outline-offset:2px!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo {
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  border-radius:11px!important;
+  background:#eef2f7!important;
+  color:#25364d!important;
+  -webkit-text-fill-color:currentColor!important;
+  font:900 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  letter-spacing:-.02em!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg {
+  display:block!important;
+  width:26px!important;
+  height:26px!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  fill:currentColor;
+  color:inherit!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg path,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg circle,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg rect,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg polygon {
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-copy {
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  color:#152238!important;
+  -webkit-text-fill-color:#152238!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-copy strong {
+  display:block!important;
+  color:#101f35!important;
+  -webkit-text-fill-color:#101f35!important;
+  font-size:.94rem!important;
+  line-height:1.25!important;
+  font-weight:850!important;
+  overflow-wrap:anywhere!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-copy small {
+  display:block!important;
+  color:#536176!important;
+  -webkit-text-fill-color:#536176!important;
+  font-size:.76rem!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-status {
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  padding:3px 7px!important;
+  border:1px solid #d3e0eb!important;
+  border-radius:999px!important;
+  background:#eef3f8!important;
+  color:#45566c!important;
+  -webkit-text-fill-color:#45566c!important;
+  font-size:9px!important;
+  line-height:1.25!important;
+  font-weight:850!important;
+  letter-spacing:.025em!important;
+  text-transform:uppercase!important;
+  text-shadow:none!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-status.is-team-checked {
+  border-color:#b7dfc6!important;
+  background:#eaf7ef!important;
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+}
+html body #dg-phase16-link-directory .dg-phase16-card-arrow {
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  color:#a47b16!important;
+  -webkit-text-fill-color:#a47b16!important;
+  font-size:1.15rem!important;
+  font-weight:900!important;
+  text-shadow:none!important;
+}
+@media(max-width:620px) {
+  html body #dg-phase16-link-directory {width:calc(100% - 22px)!important;margin:24px auto!important;padding:17px 14px!important}
+  html body #dg-phase16-link-directory .dg-phase16-card-grid {grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #dg-phase16-link-directory a.dg-phase16-link-card {transition:none!important}
+  html body #dg-phase16-link-directory a.dg-phase16-link-card:hover {transform:none!important}
+}
