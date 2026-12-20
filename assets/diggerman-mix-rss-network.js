@@ -54,6 +54,7 @@
     "/diggerman-site/promotions/celestial-smartlinks/",
     "/diggerman-site/genres/",
     "/diggerman-site/gallery/",
+    "/diggerman-site/privacy/",
     "/diggerman-site/mixes/diggerman-mix-2026/",
     "/diggerman-site/sitemap.html",
     "/thekingpin-entertainment-site/",
