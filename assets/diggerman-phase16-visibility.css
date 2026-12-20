@@ -478,6 +478,8 @@ html body a.team-outbound-link,
 html body a.dg-identity-reference-link,
 html body a.dg-discovery-link,
 html body a.dg-social-link,
+html body a.link[href^="http"],
+html body .links a[href^="http"],
 html body #dg-phase16-link-directory a.dg-phase16-link-card,
 html body .dg-public-artist-references a[href^="http"],
 html body .identity-reference-grid a[href^="http"],
@@ -494,6 +496,8 @@ html body .riverlea-dsp-profile-links a[href^="http"] {
   text-decoration:none!important;
 }
 html body a.profile-link-card > :is(strong,span,p),
+html body a.link[href^="http"] > :is(strong,span,p),
+html body .links a[href^="http"] > :is(strong,span,p),
 html body a.team-outbound-link .brand-copy,
 html body a.team-outbound-link .brand-copy :is(strong,small,span),
 html body a.dg-identity-reference-link .dg-identity-reference-copy,
