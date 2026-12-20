@@ -1,0 +1,135 @@
+/* DiggerMan Phase 16 shared identity treatment.
+   Reuses the official Hub image and the approved white-glass typography system.
+   Light cards retain dark, high-contrast copy and recognizable platform logos. */
+:root {
+  --dg-gold: #d5ad3c;
+  --dg-white-glass: rgba(255,255,255,.90);
+  --dg-text-shadow: 0 1px 3px rgba(0,0,0,.58);
+}
+html {
+  min-height: 100%;
+  background-color: #101827 !important;
+  background-image: linear-gradient(118deg,rgba(4,10,22,.78),rgba(7,13,27,.58)),
+    url("https://res.cloudinary.com/dgeipeicd/image/upload/c_fill,w_1600,h_1100,g_auto,q_auto,f_auto/v1796276855/diggerman/gallery/celestial-frequency/promo-rooftop.jpg") !important;
+  background-size: cover !important;
+  background-position: center 28% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--dg-white-glass) !important;
+  -webkit-text-fill-color: var(--dg-white-glass);
+}
+/* Approved Hub treatment: translucent white lettering on the image background. */
+body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,.notice,.breadcrumbs,.eyebrow) {
+  color: var(--dg-white-glass) !important;
+  -webkit-text-fill-color: var(--dg-white-glass) !important;
+  text-shadow: var(--dg-text-shadow);
+}
+body :is(span,strong,em,b,i,a,td,th,caption,summary,button) {
+  color: var(--dg-white-glass) !important;
+  -webkit-text-fill-color: var(--dg-white-glass) !important;
+  text-shadow: var(--dg-text-shadow);
+}
+body :is(a,.nav a,.top a,.btn,.button) { text-shadow: 0 1px 3px rgba(0,0,0,.48); }
+body :is(a[href*="spotify"],a[href*="tidal"],a[href*="apple"],a[href*="deezer"],a[href*="amazon"],a[href*="youtube"],a[href*="shazam"],a[href*="qobuz"],a[href*="soundcloud"]) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* Restore crisp ink on deliberately light cards, tables and link tiles. */
+:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) {
+  color: #172033 !important;
+  -webkit-text-fill-color: #172033 !important;
+  text-shadow: none !important;
+}
+:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,span,strong,em,b,i,a,td,th,caption,summary,button) {
+  color: #172033 !important;
+  -webkit-text-fill-color: #172033 !important;
+  text-shadow: none !important;
+}
+/* Gold/black CTA panels, headers and footers stay legible on their dark surfaces. */
+:is(.cta,.btn,.btn.dark,.button,.company-panel,.contact,.footer,.hero,.top,.nav,.header,.dg-social-dashboard,.dg-discovery-panel,#contact.section.cta) {
+  text-shadow: none;
+}
+:is(.cta,.company-panel,.contact,.footer,.hero,.top,.nav,.header,.dg-social-dashboard,.dg-discovery-panel,#contact.section.cta) :is(h1,h2,h3,h4,h5,h6,p,li,small,span,strong,em,b,i,a) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.45) !important;
+}
+:is(.cta,.btn,.btn.dark,.button) :is(a,span,strong) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: none !important;
+}
+:is(.footer,.company-panel,.contact) a:not(.team-outbound-link) {
+  color: #f3df9a !important;
+  -webkit-text-fill-color: #f3df9a !important;
+}
+.team-outbound-link {
+  background: #fff !important;
+  color: #172033 !important;
+  -webkit-text-fill-color: #172033 !important;
+  text-shadow: none !important;
+}
+.team-outbound-link .brand-copy,
+.team-outbound-link .brand-copy strong { color:#172033!important;-webkit-text-fill-color:#172033!important;text-shadow:none!important; }
+.team-outbound-link .team-link-check { color:#147d43!important;-webkit-text-fill-color:#147d43!important;text-shadow:none!important; }
+.team-outbound-link .team-link-check svg { color:#147d43!important;stroke:#147d43!important; }
+.team-outbound-link .brand-mark { -webkit-text-fill-color:currentColor!important;text-shadow:none!important; }
+.team-outbound-link .brand-mark svg { fill:currentColor!important;color:inherit!important; }
+.team-outbound-link[data-brand="spotify"] .brand-mark { color:#1DB954!important;background:#eaf8ef!important; }
+.team-outbound-link[data-brand="applemusic"] .brand-mark { color:#FA243C!important;background:#fff0f2!important; }
+.team-outbound-link[data-brand="youtubemusic"] .brand-mark { color:#FF0033!important;background:#fff0f1!important; }
+.team-outbound-link[data-brand="deezer"] .brand-mark { color:#7B61FF!important;background:#f1efff!important; }
+.team-outbound-link[data-brand="tidal"] .brand-mark { color:#111827!important;background:#eef0f3!important; }
+.team-outbound-link[data-brand="amazonmusic"] .brand-mark { color:#00A8E0!important;background:#e9f9ff!important; }
+.team-outbound-link[data-brand="qobuz"] .brand-mark { color:#0070EF!important;background:#edf5ff!important; }
+.team-outbound-link[data-brand="shazam"] .brand-mark { color:#0088FF!important;background:#eaf4ff!important; }
+.team-outbound-link[data-brand="soundcloud"] .brand-mark { color:#FF5500!important;background:#fff1e9!important; }
+.team-outbound-link[data-brand="facebook"] .brand-mark { color:#1877F2!important;background:#edf4ff!important; }
+.team-outbound-link[data-brand="instagram"] .brand-mark { color:#D62976!important;background:#fff0f7!important; }
+.team-outbound-link[data-brand="tiktok"] .brand-mark { color:#111827!important;background:#eefcff!important; }
+.team-outbound-link[data-brand="threads"] .brand-mark,
+.team-outbound-link[data-brand="x"] .brand-mark { color:#111827!important;background:#f1f2f4!important; }
+.team-outbound-link[data-brand="reddit"] .brand-mark { color:#FF4500!important;background:#fff1eb!important; }
+.team-outbound-link[data-brand="discord"] .brand-mark { color:#5865F2!important;background:#f0f1ff!important; }
+.team-outbound-link[data-brand="musicbrainz"] .brand-mark { color:#BA478F!important;background:#fff0fa!important; }
+.team-outbound-link[data-brand="linkedin"] .brand-mark { color:#0A66C2!important;background:#edf5ff!important; }
+/* Restore the four-colour Google G in the existing Search Console status badge. */
+.dg-google-status__g { color:transparent!important;-webkit-text-fill-color:transparent!important;background:conic-gradient(from -45deg,#4285F4 0 25%,#34A853 25% 48%,#FBBC05 48% 70%,#EA4335 70% 88%,#4285F4 88%)!important;-webkit-background-clip:text!important;background-clip:text!important;text-shadow:none!important; }
+.dg-google-status__copy strong { color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important; }
+.dg-google-status__copy small { color:#e9d7a0!important;-webkit-text-fill-color:#e9d7a0!important;text-shadow:none!important; }
+
+/* DiggerMan Mix 2026 + RSS: a reusable visible feature on every network page. */
+#diggerman-mix-rss-widget {
+  box-sizing: border-box;
+  width: min(1120px, calc(100% - 32px));
+  margin: 34px auto 28px;
+  padding: clamp(18px,3vw,28px);
+  color: rgba(255,255,255,.90) !important;
+  border: 1px solid rgba(225,184,78,.62);
+  border-top: 3px solid #d5ad3c;
+  border-radius: 18px;
+  background: linear-gradient(135deg,rgba(5,13,27,.94),rgba(16,24,39,.91));
+  box-shadow: 0 16px 44px rgba(0,0,0,.28);
+  backdrop-filter: blur(8px);
+}
+#diggerman-mix-rss-widget * { box-sizing:border-box; }
+#diggerman-mix-rss-widget h2 { margin:0 0 8px;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(1.3rem,3vw,2rem); }
+#diggerman-mix-rss-widget p,
+#diggerman-mix-rss-widget li { color:rgba(255,255,255,.86)!important;-webkit-text-fill-color:rgba(255,255,255,.86)!important; }
+#diggerman-mix-rss-widget .dg-mix-aliases { color:#f0cf72!important;-webkit-text-fill-color:#f0cf72!important;font-size:.88rem;line-height:1.6; }
+#diggerman-mix-rss-widget .dg-mix-frame-wrap { overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#080d17;margin:16px 0; }
+#diggerman-mix-rss-widget iframe { display:block;width:100%;height:350px;max-width:100%;border:0;border-radius:10px; }
+#diggerman-mix-rss-widget .dg-mix-links { display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px; }
+#diggerman-mix-rss-widget .dg-mix-links a { display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid #d5ad3c;border-radius:7px;background:rgba(255,255,255,.07);color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font-weight:800; }
+#diggerman-mix-rss-widget .dg-mix-links a.dg-mix-rss { background:#d5ad3c;color:#111!important;-webkit-text-fill-color:#111!important; }
+#diggerman-mix-rss-widget .dg-mix-links a:hover { background:rgba(213,173,60,.18); }
+#diggerman-mix-rss-widget .dg-mix-footnote { margin:12px 0 0;font-size:.82rem;color:#cbd3df!important;-webkit-text-fill-color:#cbd3df!important; }
+@media(max-width:640px) {
+  #diggerman-mix-rss-widget { width:calc(100% - 22px);margin:24px auto;padding:17px 14px; }
+  #diggerman-mix-rss-widget iframe { height:350px; }
+}
+@media(prefers-reduced-motion:reduce) { html { background-attachment:scroll!important; } }
