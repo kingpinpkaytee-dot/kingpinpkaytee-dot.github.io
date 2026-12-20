@@ -820,3 +820,26 @@ html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16
 html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16-link-card .dg-phase16-card-logo[data-brand="reddit"] {color:#FF4500!important;background:#fff1eb!important}
 html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16-link-card .dg-phase16-card-logo[data-brand="discord"] {color:#5865F2!important;background:#f0f1ff!important}
 html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16-link-card .dg-phase16-card-logo[data-brand="bluesky"] {color:#0876D1!important;background:#e8f3ff!important}
+
+
+/* Generated directory cards clone source icon wrappers; neutralize the wrapper's
+   legacy white-glass colour so its SVG inherits the generated brand tile ink. */
+html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16-link-card .dg-phase16-card-logo
+:is(.brand-mark,.dg-identity-reference-logo,.dg-discovery-mark,.dg-social-logo) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+  background:transparent!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+html body :is(body,#contact.section.cta) #dg-phase16-link-directory a.dg-phase16-link-card .dg-phase16-card-logo
+:is(.brand-mark,.dg-identity-reference-logo,.dg-discovery-mark,.dg-social-logo) :is(svg,svg *) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
