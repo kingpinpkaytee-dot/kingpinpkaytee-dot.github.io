@@ -200,6 +200,27 @@
       a.querySelector("svg");
   }
 
+  function brandKey(u) {
+    const h=u.hostname.replace(/^www\\./,"").toLowerCase();
+    if(h==="open.spotify.com")return "spotify";
+    if(h==="music.apple.com")return "applemusic";
+    if(h==="music.youtube.com")return "youtubemusic";
+    if(h==="deezer.com"||h==="link.deezer.com")return "deezer";
+    if(h==="tidal.com"||h==="listen.tidal.com")return "tidal";
+    if(h==="amazon.com"||h==="music.amazon.com")return "amazonmusic";
+    if(h==="qobuz.com")return "qobuz";
+    if(h==="shazam.com")return "shazam";
+    if(h==="soundcloud.com")return "soundcloud";
+    if(h==="facebook.com")return "facebook";
+    if(h==="instagram.com")return "instagram";
+    if(h==="tiktok.com")return "tiktok";
+    if(h==="threads.net")return "threads";
+    if(h==="x.com")return "x";
+    if(h==="linkedin.com")return "linkedin";
+    if(h==="musicbrainz.org")return "musicbrainz";
+    return "";
+  }
+
   function guessMonogram(label, u) {
     const host = u.hostname.replace(/^www\./,"").split(".")[0];
     const known = {
@@ -239,6 +260,7 @@
     const logo = document.createElement("span");
     logo.className = "dg-phase16-card-logo";
     logo.setAttribute("aria-hidden","true");
+    if(item.brand) logo.dataset.brand=item.brand;
     if (item.logo) {
       const copy = item.logo.cloneNode(true);
       copy.removeAttribute && copy.removeAttribute("id");
@@ -314,7 +336,7 @@
         links.set(url,{
           url,label,description,teamChecked:checked,
           logo:logoSource ? logoSource.cloneNode(true) : null,
-          monogram:guessMonogram(label,parsed)
+          monogram:guessMonogram(label,parsed),brand:brandKey(parsed)
         });
       } else {
         oldItem.teamChecked=oldItem.teamChecked||checked;
