@@ -956,3 +956,56 @@ html :is(body,#contact.section.cta) .dg-discovery-panel .dg-discovery-link--arti
   -webkit-text-fill-color:#a7791e!important;
   background:#fff4d4!important;
 }
+
+
+/* DIGGERMAN HUB INTRO CARD CONTRAST — 2026-12-20
+   The shared Phase 16 white-glass rules must not recolour white intro cards.
+   Scope this repair to the Hub header, its nav badge, and the biography profile row. */
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card),
+html body > header .nav > a.team-outbound-link,
+html body #bio .primary-artist-profile-links > a.team-outbound-link {
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .brand-copy,
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .brand-copy strong,
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .brand-copy > span:not(.team-link-check),
+html body > header .nav > a.team-outbound-link .brand-copy,
+html body > header .nav > a.team-outbound-link .brand-copy strong,
+html body #bio .primary-artist-profile-links > a.team-outbound-link .brand-copy,
+html body #bio .primary-artist-profile-links > a.team-outbound-link .brand-copy strong {
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  text-shadow:none!important;
+}
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .team-link-check,
+html body > header .nav > a.team-outbound-link .team-link-check,
+html body #bio .primary-artist-profile-links > a.team-outbound-link .team-link-check {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  background:#eaf7ef!important;
+  border:1px solid #b7dfc6!important;
+  text-shadow:none!important;
+}
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .team-link-check *,
+html body > header .nav > a.team-outbound-link .team-link-check *,
+html body #bio .primary-artist-profile-links > a.team-outbound-link .team-link-check * {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  stroke:#126b3b!important;
+  text-shadow:none!important;
+}
+html body > header p.sub > a:is(.team-outbound-link,.profile-link-card) .brand-mark,
+html body > header .nav > a.team-outbound-link .brand-mark,
+html body #bio .primary-artist-profile-links > a.team-outbound-link .brand-mark {
+  color:#303746!important;
+  -webkit-text-fill-color:currentColor!important;
+  background:#f3f5f8!important;
+  text-shadow:none!important;
+}
