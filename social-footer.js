@@ -1,5 +1,18 @@
 /* Shared social footer — DiggerMan / The Kingpin */
 (()=>{"use strict";
+const dgPhase16Css="https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css";
+const dgPhase16Js="https://kingpinpkaytee-dot.github.io/assets/diggerman-mix-rss-network.js";
+if(document.head&&!document.querySelector('link[data-dg-phase16-visibility="true"]')){
+ const link=document.createElement("link");
+ link.rel="stylesheet";link.href=dgPhase16Css;link.dataset.dgPhase16Visibility="true";
+ document.head.appendChild(link);
+}
+if(document.head&&!document.querySelector('script[data-dg-mix-rss-network="true"]')){
+ const script=document.createElement("script");
+ script.src=dgPhase16Js;script.defer=true;script.dataset.dgMixRssNetwork="true";
+ document.head.appendChild(script);
+}
+
 if(document.getElementById("kingpin-social-footer"))return;
 const profiles=[
 ["Threads","@nhlakanipho_phakathi","https://www.threads.net/@nhlakanipho_phakathi","threads",'<path d="M18.26 11.1c-.03-3.49-1.92-5.59-5.11-5.59-2.13 0-3.92.96-4.86 2.5l2.06 1.44c.54-.85 1.27-1.54 2.63-1.54 1.53 0 2.32.85 2.54 2.43a15 15 0 0 0-2.23-.17c-4.13 0-6.07 1.87-6.07 4.34s1.94 3.99 4.8 3.99c3.14 0 5.02-2.12 5.78-4.74.8.36 1.35 1.2 1.35 2.47 0 3.39-3.91 5.23-7.22 5.23-4.89 0-8.08-3.2-8.08-8.42 0-6.39 4.22-10.49 9.9-10.49 3.81 0 5.69 1.67 6.97 3.91l2.11-1.47C21.44 2.08 18.33 0 13.66 0 6.23 0 1.17 5.28 1.17 12.93 1.17 19.93 6.12 24 12.02 24c4.88 0 9.81-2.85 9.81-7.72 0-2.54-1.46-4.23-3.57-5.18Z"/>'],
