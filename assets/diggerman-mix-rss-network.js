@@ -37,7 +37,7 @@
     "https://x.com/KPkaytee1346/",
     "https://global-music-submission-portal.pages.dev/",
     "https://promocards.byspotify.com/api/share/2cd6b32c-b025-4fd7-a4d1-22992267d033"
-  ]);
+  ].map(canonicalUrl));
 
 
   const NETWORK_PATHS = new Set([
