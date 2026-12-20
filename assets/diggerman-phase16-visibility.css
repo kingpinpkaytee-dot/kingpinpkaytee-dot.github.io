@@ -470,224 +470,42 @@ html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="musicbrai
 html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="linkedin"]{background:#edf5ff!important;color:#0A66C2!important}
 
 
-/* FINAL ICON CONTRAST CORRECTION — the page-wide white-glass text-fill must never bleed into logo glyphs. */
-html body #dg-phase16-link-directory .dg-phase16-card-logo,
-html body #dg-phase16-link-directory .dg-phase16-card-logo * {
-  -webkit-text-fill-color: currentColor !important;
-  text-shadow: none !important;
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg path,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg circle,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg rect,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg polygon,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg use {
-  color: inherit !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
-  -webkit-text-fill-color: currentColor !important;
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg [fill="none"],
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg [fill="transparent"] {
-  fill: none !important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg [stroke="none"] {
-  stroke: none !important;
-}
-/* Legacy brand/identity/discovery logos: keep the native platform glyph treatment visible
-   while preventing the white-glass text-fill from flattening light-background logo tiles. */
-html body a.team-outbound-link .brand-mark,
-html body a.dg-identity-reference-link .dg-identity-reference-logo,
-html body a.dg-discovery-link .dg-discovery-mark {
-  -webkit-text-fill-color: currentColor !important;
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  text-shadow: none !important;
-}
-html body a.team-outbound-link .brand-mark svg,
-html body a.team-outbound-link .brand-mark svg *,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg *,
-html body a.dg-discovery-link .dg-discovery-mark svg,
-html body a.dg-discovery-link .dg-discovery-mark svg * {
-  -webkit-text-fill-color: currentColor !important;
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  text-shadow: none !important;
-}
 
-
-/* Brand-mark surfaces are darker than their glyphs: white SVGs can never sit on pale logo tiles. */
-html body #dg-phase16-link-directory .dg-phase16-card-logo,
-html body a.team-outbound-link .brand-mark,
-html body a.dg-identity-reference-link .dg-identity-reference-logo,
-html body a.dg-discovery-link .dg-discovery-mark {
-  background:#17243b!important;
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo *,
-html body a.team-outbound-link .brand-mark *,
-html body a.dg-identity-reference-link .dg-identity-reference-logo *,
-html body a.dg-discovery-link .dg-discovery-mark * {
-  -webkit-text-fill-color:#fff!important;
-  opacity:1!important;
-  filter:none!important;
-  mix-blend-mode:normal!important;
-  text-shadow:none!important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg path,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg circle,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg rect,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg polygon,
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg use,
-html body a.team-outbound-link .brand-mark svg,
-html body a.team-outbound-link .brand-mark svg *,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg *,
-html body a.dg-discovery-link .dg-discovery-mark svg,
-html body a.dg-discovery-link .dg-discovery-mark svg * {
-  color:#fff!important;
-  fill:#fff!important;
-  stroke:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="spotify"],
-html body a.team-outbound-link[data-brand="spotify"] .brand-mark {background:#126b37!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="applemusic"],
-html body a.team-outbound-link[data-brand="applemusic"] .brand-mark {background:#bf1e35!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="youtubemusic"],
-html body a.team-outbound-link[data-brand="youtubemusic"] .brand-mark {background:#bd0025!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="deezer"],
-html body a.team-outbound-link[data-brand="deezer"] .brand-mark {background:#49318f!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tidal"],
-html body a.team-outbound-link[data-brand="tidal"] .brand-mark {background:#111827!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="amazonmusic"],
-html body a.team-outbound-link[data-brand="amazonmusic"] .brand-mark {background:#08688f!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="qobuz"],
-html body a.team-outbound-link[data-brand="qobuz"] .brand-mark {background:#004d9e!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="shazam"],
-html body a.team-outbound-link[data-brand="shazam"] .brand-mark {background:#005bb5!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="soundcloud"],
-html body a.team-outbound-link[data-brand="soundcloud"] .brand-mark {background:#c43e00!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="facebook"],
-html body a.team-outbound-link[data-brand="facebook"] .brand-mark {background:#1559b6!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="instagram"],
-html body a.team-outbound-link[data-brand="instagram"] .brand-mark {background:linear-gradient(135deg,#67349c,#cf2850,#d77b21)!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tiktok"],
-html body a.team-outbound-link[data-brand="tiktok"] .brand-mark {background:#101820!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="threads"],
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="x"],
-html body a.team-outbound-link[data-brand="threads"] .brand-mark,
-html body a.team-outbound-link[data-brand="x"] .brand-mark {background:#171717!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="musicbrainz"],
-html body a.team-outbound-link[data-brand="musicbrainz"] .brand-mark {background:#842060!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="linkedin"],
-html body a.team-outbound-link[data-brand="linkedin"] .brand-mark {background:#084f91!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="discord"],
-html body a.team-outbound-link[data-brand="discord"] .brand-mark {background:#4148b8!important;color:#fff!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="reddit"],
-html body a.team-outbound-link[data-brand="reddit"] .brand-mark {background:#bd3218!important;color:#fff!important}
-html body a.dg-discovery-link--bluesky .dg-discovery-mark {background:#07559b!important;color:#fff!important}
-html body a.dg-discovery-link--commusic .dg-discovery-mark,
-html body a.dg-discovery-link--findglocal .dg-discovery-mark {background:#145b7a!important;color:#fff!important}
-
-
-/* FINAL LIVE-AUDIT ICON FIX:
-   Normalize every SVG logo glyph to white against its dark/saturated logo tile.
-   This also handles SVG <use>/<symbol> clones whose internal path fill ignores ancestor fill rules. */
-html body #dg-phase16-link-directory .dg-phase16-card-logo svg,
-html body a.team-outbound-link .brand-mark svg,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
-html body a.dg-discovery-link .dg-discovery-mark svg,
-html body a.dg-social-link .dg-social-logo svg {
-  filter:brightness(0) invert(1)!important;
-  opacity:1!important;
-  mix-blend-mode:normal!important;
-  text-shadow:none!important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo,
-html body a.team-outbound-link .brand-mark,
-html body a.dg-identity-reference-link .dg-identity-reference-logo,
-html body a.dg-discovery-link .dg-discovery-mark,
-html body a.dg-social-link .dg-social-logo {
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:#17243b!important;
-  opacity:1!important;
-  filter:none!important;
-  mix-blend-mode:normal!important;
-  text-shadow:none!important;
-}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="spotify"],
-html body a.team-outbound-link[data-brand="spotify"] .brand-mark {background:#126b37!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="applemusic"],
-html body a.team-outbound-link[data-brand="applemusic"] .brand-mark {background:#bf1e35!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="youtubemusic"],
-html body a.team-outbound-link[data-brand="youtubemusic"] .brand-mark {background:#bd0025!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="deezer"],
-html body a.team-outbound-link[data-brand="deezer"] .brand-mark {background:#49318f!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tidal"],
-html body a.team-outbound-link[data-brand="tidal"] .brand-mark {background:#111827!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="amazonmusic"],
-html body a.team-outbound-link[data-brand="amazonmusic"] .brand-mark {background:#08688f!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="qobuz"],
-html body a.team-outbound-link[data-brand="qobuz"] .brand-mark {background:#004d9e!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="shazam"],
-html body a.team-outbound-link[data-brand="shazam"] .brand-mark {background:#005bb5!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="soundcloud"],
-html body a.team-outbound-link[data-brand="soundcloud"] .brand-mark {background:#c43e00!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="facebook"],
-html body a.team-outbound-link[data-brand="facebook"] .brand-mark {background:#1559b6!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="instagram"],
-html body a.team-outbound-link[data-brand="instagram"] .brand-mark {background:linear-gradient(135deg,#67349c,#cf2850,#d77b21)!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tiktok"],
-html body a.team-outbound-link[data-brand="tiktok"] .brand-mark {background:#101820!important}
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="threads"],
-html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="x"],
-html body a.team-outbound-link[data-brand="threads"] .brand-mark,
-html body a.team-outbound-link[data-brand="x"] .brand-mark {background:#171717!important}
-
-
-/* Phase 16 final card contrast guard — readable light cards over the shared photo background. */
+/* PHASE 16 CARD POLISH — white link surfaces, dark copy, original brand-colour marks.
+   Deliberately do not force SVG path fill/stroke: authored multi-colour logo paths stay intact. */
+html body a.profile-link-card,
 html body a.team-outbound-link,
 html body a.dg-identity-reference-link,
-html body a.dg-discovery-link {
+html body a.dg-discovery-link,
+html body a.dg-social-link,
+html body #dg-phase16-link-directory a.dg-phase16-link-card,
+html body .dg-public-artist-references a[href^="http"],
+html body .identity-reference-grid a[href^="http"],
+html body .riverlea-dsp-profile-links a[href^="http"] {
   background:#fff!important;
   background-color:#fff!important;
-  color:#152238!important;
-  -webkit-text-fill-color:#152238!important;
-  border:1px solid #d7dfe8!important;
-  border-radius:12px!important;
-  box-shadow:0 5px 16px rgba(0,0,0,.14)!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  border-color:#d7dfe8!important;
+  text-shadow:none!important;
   opacity:1!important;
   filter:none!important;
   mix-blend-mode:normal!important;
   text-decoration:none!important;
-  text-shadow:none!important;
 }
-html body a.team-outbound-link :is(.brand-copy,.dg-identity-reference-copy,.dg-discovery-copy),
+html body a.profile-link-card > :is(strong,span,p),
+html body a.team-outbound-link .brand-copy,
+html body a.team-outbound-link .brand-copy :is(strong,small,span),
 html body a.dg-identity-reference-link .dg-identity-reference-copy,
-html body a.dg-discovery-link .dg-discovery-copy {
-  color:#152238!important;
-  -webkit-text-fill-color:#152238!important;
-  text-shadow:none!important;
-  opacity:1!important;
-}
-html body a.team-outbound-link :is(.brand-copy,.dg-identity-reference-copy,.dg-discovery-copy) :is(strong,small,span),
 html body a.dg-identity-reference-link .dg-identity-reference-copy :is(strong,small,span),
-html body a.dg-discovery-link .dg-discovery-copy :is(strong,small,span) {
-  color:#152238!important;
-  -webkit-text-fill-color:#152238!important;
+html body a.dg-discovery-link .dg-discovery-copy,
+html body a.dg-discovery-link .dg-discovery-copy :is(strong,small,span),
+html body a.dg-social-link .dg-social-copy,
+html body a.dg-social-link .dg-social-copy :is(strong,small,span),
+html body a.dg-phase16-link-card .dg-phase16-card-copy,
+html body a.dg-phase16-link-card .dg-phase16-card-copy * {
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
   text-shadow:none!important;
   opacity:1!important;
 }
@@ -699,89 +517,74 @@ html body a.dg-discovery-link .dg-discovery-team-check {
   background:#eaf7ef!important;
   border:1px solid #b7dfc6!important;
   border-radius:999px!important;
-  opacity:1!important;
-  text-shadow:none!important;
-}
-html body a.team-outbound-link .brand-mark,
-html body a.dg-identity-reference-link .dg-identity-reference-logo,
-html body a.dg-discovery-link .dg-discovery-mark {
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:#17243b!important;
-  opacity:1!important;
-  filter:none!important;
-  mix-blend-mode:normal!important;
-}
-html body a.team-outbound-link .brand-mark svg,
-html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
-html body a.dg-discovery-link .dg-discovery-mark svg {
-  filter:brightness(0) invert(1)!important;
-  opacity:1!important;
-}
-html body a.team-outbound-link:focus-visible,
-html body a.dg-identity-reference-link:focus-visible,
-html body a.dg-discovery-link:focus-visible {
-  outline:2px solid #d5ad3c!important;
-  outline-offset:3px!important;
-}
-
-
-/* PHASE 16 UNIVERSAL LINK-CARD FINISH — consistent white cards, dark copy,
-   and recognisable brand marks across every Phase 16 surface. */
-html body a.profile-link-card,
-html body a.team-outbound-link,
-html body a.dg-identity-reference-link,
-html body a.dg-discovery-link,
-html body a.dg-social-link,
-html body a.dg-phase16-link-card,
-html body .dg-public-artist-references a[href^="http"],
-html body .identity-reference-grid a[href^="http"],
-html body .riverlea-dsp-profile-links a[href^="http"],
-html body .links a[href^="http"] {
-  background:#fff!important;
-  background-color:#fff!important;
-  color:#172033!important;
-  -webkit-text-fill-color:#172033!important;
   text-shadow:none!important;
   opacity:1!important;
-  mix-blend-mode:normal!important;
-  filter:none!important;
 }
-html body a.profile-link-card *,
-html body a.team-outbound-link *,
-html body a.dg-identity-reference-link *,
-html body a.dg-discovery-link *,
-html body a.dg-social-link *,
-html body a.dg-phase16-link-card *,
-html body .dg-public-artist-references a[href^="http"] *,
-html body .identity-reference-grid a[href^="http"] *,
-html body .riverlea-dsp-profile-links a[href^="http"] *,
-html body .links a[href^="http"] * {
-  color:#172033!important;
-  -webkit-text-fill-color:#172033!important;
-  text-shadow:none!important;
-}
-html body a.profile-link-card :is(.brand-mark,svg),
 html body a.team-outbound-link :is(.brand-mark,svg),
-html body a.dg-identity-reference-link :is(.dg-identity-reference-logo,svg),
-html body a.dg-discovery-link :is(.dg-discovery-mark,svg),
-html body a.dg-social-link :is(.dg-social-logo,svg),
-html body a.dg-phase16-link-card :is(.dg-phase16-card-logo,svg) {
+html body a.dg-identity-reference-link .dg-identity-reference-logo,
+html body a.dg-discovery-link .dg-discovery-mark,
+html body a.dg-social-link .dg-social-logo,
+html body #dg-phase16-link-directory .dg-phase16-card-logo {
   opacity:1!important;
   filter:none!important;
   mix-blend-mode:normal!important;
-  -webkit-text-fill-color:currentColor!important;
-}
-html body a.dg-phase16-link-card .dg-phase16-card-copy,
-html body a.dg-phase16-link-card .dg-phase16-card-copy * {
-  color:#172033!important;
-  -webkit-text-fill-color:#172033!important;
   text-shadow:none!important;
+  -webkit-text-fill-color:currentColor!important;
 }
 html body a.team-outbound-link .brand-mark svg,
 html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
 html body a.dg-discovery-link .dg-discovery-mark svg,
-html body a.dg-social-link .dg-social-logo svg {
-  fill:currentColor!important;
-  stroke:currentColor!important;
+html body a.dg-social-link .dg-social-logo svg,
+html body #dg-phase16-link-directory .dg-phase16-card-logo svg {
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+html body a.team-outbound-link[data-brand="spotify"] .brand-mark {color:#1DB954!important;background:#eaf8ef!important}
+html body a.team-outbound-link[data-brand="applemusic"] .brand-mark {color:#FA243C!important;background:#fff0f2!important}
+html body a.team-outbound-link[data-brand="youtubemusic"] .brand-mark {color:#FF0033!important;background:#fff0f1!important}
+html body a.team-outbound-link[data-brand="deezer"] .brand-mark {color:#7B61FF!important;background:#f1efff!important}
+html body a.team-outbound-link[data-brand="tidal"] .brand-mark {color:#111827!important;background:#eef0f3!important}
+html body a.team-outbound-link[data-brand="amazonmusic"] .brand-mark {color:#00A8E0!important;background:#e9f9ff!important}
+html body a.team-outbound-link[data-brand="qobuz"] .brand-mark {color:#0070EF!important;background:#edf5ff!important}
+html body a.team-outbound-link[data-brand="shazam"] .brand-mark {color:#0088FF!important;background:#eaf4ff!important}
+html body a.team-outbound-link[data-brand="soundcloud"] .brand-mark {color:#FF5500!important;background:#fff1e9!important}
+html body a.team-outbound-link[data-brand="facebook"] .brand-mark {color:#1877F2!important;background:#edf4ff!important}
+html body a.team-outbound-link[data-brand="instagram"] .brand-mark {color:#D62976!important;background:#fff0f7!important}
+html body a.team-outbound-link[data-brand="tiktok"] .brand-mark {color:#111827!important;background:#eefcff!important}
+html body a.team-outbound-link[data-brand="threads"] .brand-mark,
+html body a.team-outbound-link[data-brand="x"] .brand-mark {color:#111827!important;background:#f1f2f4!important}
+html body a.team-outbound-link[data-brand="musicbrainz"] .brand-mark {color:#BA478F!important;background:#fff0fa!important}
+html body a.team-outbound-link[data-brand="linkedin"] .brand-mark {color:#0A66C2!important;background:#edf5ff!important}
+html body a.team-outbound-link[data-brand="reddit"] .brand-mark {color:#FF4500!important;background:#fff1eb!important}
+html body a.team-outbound-link[data-brand="discord"] .brand-mark {color:#5865F2!important;background:#f0f1ff!important}
+
+html body a.dg-identity-reference-link[data-brand="commusic"] .dg-identity-reference-logo,
+html body a.dg-identity-reference-link[data-brand="commusic-mediakit"] .dg-identity-reference-logo {color:#1685b7!important;background:#e8f5fb!important}
+html body a.dg-identity-reference-link[data-brand="findglocal"] .dg-identity-reference-logo {color:#1877b8!important;background:#eaf4fb!important}
+html body a.dg-identity-reference-link[data-brand="artist-identity"] .dg-identity-reference-logo {color:#b38a2e!important;background:#fff7df!important}
+
+html body a.dg-discovery-link--facebook .dg-discovery-mark {color:#1877F2!important;background:#edf4ff!important}
+html body a.dg-discovery-link--submit .dg-discovery-mark {color:#d8752d!important;background:#fff2e7!important}
+html body a.dg-discovery-link--lastfm .dg-discovery-mark {color:#c8102e!important;background:#fff0f1!important}
+html body a.dg-discovery-link--senscritique .dg-discovery-mark {color:#7653c7!important;background:#f3efff!important}
+html body a.dg-discovery-link--iheart .dg-discovery-mark {color:#c8102e!important;background:#fff0f1!important}
+html body a.dg-discovery-link--bluesky .dg-discovery-mark {color:#0876d1!important;background:#e8f3ff!important}
+html body a.dg-discovery-link--commusic .dg-discovery-mark,
+html body a.dg-discovery-link--findglocal .dg-discovery-mark {color:#1685b7!important;background:#e8f5fb!important}
+
+html body a.dg-social-link--instagram .dg-social-logo {color:#fff!important;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)!important}
+html body a.dg-social-link--whatsapp .dg-social-logo {color:#fff!important;background:#128c4a!important}
+html body a.dg-social-link--threads .dg-social-logo,
+html body a.dg-social-link--x .dg-social-logo {color:#fff!important;background:#171717!important}
+html body a.dg-social-link--tiktok .dg-social-logo {color:#fff!important;background:#101820!important}
+
+html body a.team-outbound-link:focus-visible,
+html body a.dg-identity-reference-link:focus-visible,
+html body a.dg-discovery-link:focus-visible,
+html body a.dg-social-link:focus-visible,
+html body #dg-phase16-link-directory a.dg-phase16-link-card:focus-visible {
+  outline:2px solid #d5ad3c!important;
+  outline-offset:3px!important;
 }
