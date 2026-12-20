@@ -656,3 +656,71 @@ html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="threads"]
 html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="x"],
 html body a.team-outbound-link[data-brand="threads"] .brand-mark,
 html body a.team-outbound-link[data-brand="x"] .brand-mark {background:#171717!important}
+
+
+/* Phase 16 final card contrast guard — readable light cards over the shared photo background. */
+html body a.team-outbound-link,
+html body a.dg-identity-reference-link,
+html body a.dg-discovery-link {
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#152238!important;
+  -webkit-text-fill-color:#152238!important;
+  border:1px solid #d7dfe8!important;
+  border-radius:12px!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.14)!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+}
+html body a.team-outbound-link :is(.brand-copy,.dg-identity-reference-copy,.dg-discovery-copy),
+html body a.dg-identity-reference-link .dg-identity-reference-copy,
+html body a.dg-discovery-link .dg-discovery-copy {
+  color:#152238!important;
+  -webkit-text-fill-color:#152238!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+html body a.team-outbound-link :is(.brand-copy,.dg-identity-reference-copy,.dg-discovery-copy) :is(strong,small,span),
+html body a.dg-identity-reference-link .dg-identity-reference-copy :is(strong,small,span),
+html body a.dg-discovery-link .dg-discovery-copy :is(strong,small,span) {
+  color:#152238!important;
+  -webkit-text-fill-color:#152238!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+html body a.team-outbound-link .team-link-check,
+html body a.dg-identity-reference-link .dg-identity-reference-check,
+html body a.dg-discovery-link .dg-discovery-team-check {
+  color:#126b3b!important;
+  -webkit-text-fill-color:#126b3b!important;
+  background:#eaf7ef!important;
+  border:1px solid #b7dfc6!important;
+  border-radius:999px!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+html body a.team-outbound-link .brand-mark,
+html body a.dg-identity-reference-link .dg-identity-reference-logo,
+html body a.dg-discovery-link .dg-discovery-mark {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#17243b!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body a.team-outbound-link .brand-mark svg,
+html body a.dg-identity-reference-link .dg-identity-reference-logo svg,
+html body a.dg-discovery-link .dg-discovery-mark svg {
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+}
+html body a.team-outbound-link:focus-visible,
+html body a.dg-identity-reference-link:focus-visible,
+html body a.dg-discovery-link:focus-visible {
+  outline:2px solid #d5ad3c!important;
+  outline-offset:3px!important;
+}
