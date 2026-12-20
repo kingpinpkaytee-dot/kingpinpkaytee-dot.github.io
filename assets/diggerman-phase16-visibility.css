@@ -435,3 +435,36 @@ html body #dg-phase16-link-directory .dg-phase16-card-arrow {
   html body #dg-phase16-link-directory a.dg-phase16-link-card {transition:none!important}
   html body #dg-phase16-link-directory a.dg-phase16-link-card:hover {transform:none!important}
 }
+
+
+/* Preserve recognisable brand colours in existing social and discovery tiles. */
+html body a.dg-social-link--instagram .dg-social-logo{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)!important;color:#fff!important}
+html body a.dg-social-link--whatsapp .dg-social-logo{background:#128c4a!important;color:#fff!important}
+html body a.dg-social-link--threads .dg-social-logo,
+html body a.dg-social-link--x .dg-social-logo{background:#171717!important;color:#fff!important}
+html body a.dg-social-link--tiktok .dg-social-logo{background:#101820!important;color:#fff!important}
+html body a.dg-discovery-link--facebook .dg-discovery-mark{background:#1877f2!important;color:#fff!important}
+html body a.dg-discovery-link--submit .dg-discovery-mark{background:linear-gradient(135deg,#eea52c,#dc713a)!important;color:#fff!important}
+html body a.dg-discovery-link--lastfm .dg-discovery-mark{background:#c8102e!important;color:#fff!important}
+html body a.dg-discovery-link--senscritique .dg-discovery-mark{background:#7653c7!important;color:#fff!important}
+html body a.dg-discovery-link--iheart .dg-discovery-mark{background:#c8102e!important;color:#fff!important}
+html body a.dg-discovery-link--bluesky .dg-discovery-mark{background:#e8f3ff!important;color:#0876d1!important}
+html body a.dg-discovery-link--commusic .dg-discovery-mark,
+html body a.dg-discovery-link--findglocal .dg-discovery-mark{background:#e8f5fb!important;color:#1685b7!important}
+/* Brand-coloured logo tiles in the generated complete-link directory. */
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="spotify"]{background:#eaf8ef!important;color:#1DB954!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="applemusic"]{background:#fff0f2!important;color:#FA243C!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="youtubemusic"]{background:#fff0f1!important;color:#FF0033!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="deezer"]{background:#f1efff!important;color:#7B61FF!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tidal"]{background:#eef0f3!important;color:#111827!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="amazonmusic"]{background:#e9f9ff!important;color:#00A8E0!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="qobuz"]{background:#edf5ff!important;color:#0070EF!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="shazam"]{background:#eaf4ff!important;color:#0088FF!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="soundcloud"]{background:#fff1e9!important;color:#FF5500!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="facebook"]{background:#edf4ff!important;color:#1877F2!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="instagram"]{background:#fff0f7!important;color:#D62976!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="tiktok"]{background:#eefcff!important;color:#111827!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="threads"],
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="x"]{background:#f1f2f4!important;color:#111827!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="musicbrainz"]{background:#fff0fa!important;color:#BA478F!important}
+html body #dg-phase16-link-directory .dg-phase16-card-logo[data-brand="linkedin"]{background:#edf5ff!important;color:#0A66C2!important}
