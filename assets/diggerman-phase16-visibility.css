@@ -39,12 +39,12 @@ body :is(a[href*="spotify"],a[href*="tidal"],a[href*="apple"],a[href*="deezer"],
   text-underline-offset: 3px;
 }
 /* Restore crisp ink on deliberately light cards, tables and link tiles. */
-:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) {
+:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) {
   color: #172033 !important;
   -webkit-text-fill-color: #172033 !important;
   text-shadow: none !important;
 }
-:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,span,strong,em,b,i,a,td,th,caption,summary,button) {
+:is(.section:not(.cta),.link,.card,.gallery-card,.article,.links a,.release-card,.release-info,.stat,.detail,.panel,.feature,.opportunity,.smart-card,.artist-profile,.player-card,.identity,.profile-link-card,.team-outbound-link,.dg-identity-reference-link,.skip-link,.embed-shell,.card-head,.track-card,.track-panel,.album-card,.info-card,.table-wrap,.faq-item,.notice-card) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,figcaption,blockquote,.lead,.tag,.sub,.muted,span,strong,em,b,i,a,td,th,caption,summary,button) {
   color: #172033 !important;
   -webkit-text-fill-color: #172033 !important;
   text-shadow: none !important;
