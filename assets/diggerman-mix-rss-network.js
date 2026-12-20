@@ -147,38 +147,39 @@
     if (!u || !anchor) return false;
     const host = u.hostname.replace(/^www\./, "").toLowerCase();
     const path = u.pathname || "/";
-    const isTrackPage = window.location.hostname === "kingpinpkaytee-dot.github.io" &&
-      window.location.pathname.startsWith("/diggerman-site/music/tracks/");
     const lowerPath = path.toLowerCase();
     const isAsset = [".png",".jpg",".jpeg",".webp",".gif",".svg",".mp4",".pdf",".zip"].some(ext => lowerPath.endsWith(ext));
     const isSearchPath = lowerPath === "/search" || lowerPath.startsWith("/search/");
+    const musicHosts = [
+      "open.spotify.com","music.apple.com","music.youtube.com","deezer.com","link.deezer.com",
+      "tidal.com","listen.tidal.com","amazon.com","music.amazon.com","qobuz.com","shazam.com",
+      "soundcloud.com","last.fm","iheart.com","ffm.to","promocards.byspotify.com"
+    ];
 
     if (isAsset) return false;
-    if (lowerPath.includes("/music/tracks/")) return false; // Internal catalogue track pages are not outbound destinations.
-    if ((!isTrackPage && isSearchPath) || lowerPath.includes("/faq/") || lowerPath.includes("/api/")) return false;
+    if (lowerPath.includes("/music/tracks/")) return false; // Internal catalogue pages are represented by the catalogue itself.
+    if (lowerPath.includes("/faq/") || lowerPath.includes("/api/")) return false;
+    if (isSearchPath && !musicHosts.includes(host)) return false;
     if (host === "app.hearthis.at") return false;
     if (host === "supabase.com" || host === "dashboard.paystack.com") return false;
 
     if (host === "global-music-submission-portal.pages.dev") return true;
     if (host === "kingpinpkaytee-dot.github.io") return true;
-    if (host === "hearthis.at") return lowerPath.includes("/diggerman") || lowerPath.includes("/set/568999-11662975/podcast") || lowerPath.includes("/set/");
-    if (host === "open.spotify.com") return path.startsWith("/artist/") || (isTrackPage && path.startsWith("/track/"));
-    if (host === "music.apple.com") return path.startsWith("/za/artist/") || (isTrackPage && lowerPath.includes("/search"));
-    if (host === "music.youtube.com") return lowerPath.includes("/channel/") || (isTrackPage && lowerPath.includes("/search"));
-    if (host === "deezer.com" || host === "link.deezer.com") return true;
-    if (host === "tidal.com" || host === "listen.tidal.com") return lowerPath.includes("/artist/") || (isTrackPage && lowerPath.includes("/search"));
-    if (host === "amazon.com" || host === "music.amazon.com") return lowerPath.includes("/music/player/artists/") || (isTrackPage && lowerPath.includes("/search"));
-    if (host === "qobuz.com" || host === "shazam.com") return true;
-    if (host === "ffm.to" || host === "promocards.byspotify.com") return true;
+    if (host === "hearthis.at") {
+      return lowerPath.startsWith("/diggerman/") || lowerPath.startsWith("/set/") ||
+        lowerPath === "/diggerman" || lowerPath.startsWith("/set/568999-11662975/podcast");
+    }
+    if (musicHosts.includes(host)) return true;
+
     if (host === "riddimsworld.com" || host === "musicinafrica.net" || host === "songstats.com" ||
-        host === "caribsocial.net" || host === "linkedin.com" || host === "soundcloud.com" ||
-        host === "musicbrainz.org" || host === "submitmusic.ca" || host === "discord.com" ||
-        host === "reddit.com" || host === "commusicenter.com" || host === "findglocal.com" ||
-        host === "artistlauncher.com" || host === "app.artistlauncher.com" || host === "bsky.app" || host === "threads.net" ||
+        host === "caribsocial.net" || host === "linkedin.com" || host === "musicbrainz.org" ||
+        host === "submitmusic.ca" || host === "discord.com" || host === "reddit.com" ||
+        host === "commusicenter.com" || host === "findglocal.com" || host === "artistlauncher.com" ||
+        host === "app.artistlauncher.com" || host === "bsky.app" || host === "threads.net" ||
         host === "instagram.com" || host === "tiktok.com" || host === "x.com" || host === "wa.me" ||
-        host === "facebook.com" || host === "last.fm" || host === "senscritique.com" ||
-        host === "iheart.com" || host === "saha.org.za" || host === "wits.ac.za" ||
-        host === "uj.ac.za" || host === "joburg.org.za" || host === "letssubmit.com") return true;
+        host === "facebook.com" || host === "senscritique.com" || host === "saha.org.za" ||
+        host === "wits.ac.za" || host === "uj.ac.za" || host === "joburg.org.za" ||
+        host === "letssubmit.com") return true;
     return false;
   }
 
