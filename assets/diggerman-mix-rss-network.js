@@ -6,7 +6,7 @@
   const MIX_PAGE = "https://kingpinpkaytee-dot.github.io/diggerman-site/mixes/diggerman-mix-2026/";
   const CATALOGUE = "https://kingpinpkaytee-dot.github.io/diggerman-site/music/";
   const SMARTLINKS = "https://kingpinpkaytee-dot.github.io/diggerman-site/promotions/celestial-smartlinks/";
-  const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1350";
+  const CSS_URL = "https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1360";
   const TEAM_CHECKED_URLS = new Set([
     "https://riddimsworld.com/africa/artist/diggerman/",
     "https://musicinafrica.net/directory/diggerman/",
