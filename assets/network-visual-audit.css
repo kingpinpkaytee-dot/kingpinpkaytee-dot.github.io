@@ -1,0 +1,88 @@
+/* Network-wide visual repair — DiggerMan / The Kingpin Entertainment */
+:where(.network-image-surface,.network-dark-surface):not(.network-link-card):not(.network-link-logo),
+:where(.network-image-surface,.network-dark-surface) :is(h1,h2,h3,h4,h5,h6,p,li,small,span,strong,em,blockquote,figcaption,dt,dd,label,summary,a):not(.network-link-card):not(.network-link-card *):not(.network-link-logo):not(.network-link-logo *):not(.brand-mark):not(.brand-mark *):not(.dg-social-logo):not(.dg-social-logo *) {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  opacity:1 !important;
+  text-shadow:0 1px 8px rgba(0,0,0,.62) !important;
+}
+:where(.network-white-surface):not(.network-link-card):not(.network-link-logo),
+:where(.network-white-surface) :is(h1,h2,h3,h4,h5,h6,p,li,small,span,strong,em,blockquote,figcaption,dt,dd,label,summary,a):not(.network-link-card):not(.network-link-card *):not(.network-link-logo):not(.network-link-logo *):not(.brand-mark):not(.brand-mark *):not(.dg-social-logo):not(.dg-social-logo *) {
+  color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+.network-link-card {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:.68rem !important;
+  max-width:100% !important;
+  min-height:48px !important;
+  margin:.32rem .36rem .32rem 0 !important;
+  padding:.58rem .82rem !important;
+  border:1px solid #d5dce6 !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important;
+  text-decoration:none !important;
+  text-shadow:none !important;
+  vertical-align:middle !important;
+  box-shadow:0 4px 13px rgba(5,16,31,.12) !important;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease !important;
+}
+.network-link-card,
+.network-link-card :not(.network-link-logo):not(.network-link-logo *) {
+  color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+.network-link-card:hover,
+.network-link-card:focus-visible {
+  border-color:#c59a3a !important;
+  box-shadow:0 7px 18px rgba(5,16,31,.18) !important;
+  transform:translateY(-2px);
+  outline:2px solid rgba(197,154,58,.38) !important;
+  outline-offset:2px !important;
+}
+.network-link-logo {
+  box-sizing:border-box;
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  background:#f1f4f8;
+  color:#172033 !important;
+  font:800 10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.02em;
+  -webkit-text-fill-color:currentColor !important;
+  text-shadow:none !important;
+}
+.network-link-logo svg {width:19px;height:19px;display:block;fill:currentColor;stroke:currentColor;}
+.network-link-logo--digger,
+.network-link-logo--kingpin {background:#101827;color:#d5ad3c !important;}
+.network-link-logo--spotify {background:#eaf8ef;color:#147d43 !important;}
+.network-link-logo--apple {background:#eef0f3;color:#111827 !important;}
+.network-link-logo--youtube {background:#fff0f2;color:#f03 !important;}
+.network-link-logo--deezer {background:#f1efff;color:#7b61ff !important;}
+.network-link-logo--tidal {background:#eefcff;color:#111827 !important;}
+.network-link-logo--soundcloud {background:#fff1e9;color:#ff5500 !important;}
+.network-link-logo--hearthis {background:#fff1eb;color:#ff4500 !important;}
+.network-link-logo--musicbrainz {background:#fff0fa;color:#ba478f !important;}
+.network-link-logo--instagram {background:#fff0f7;color:#d62976 !important;}
+.network-link-logo--facebook {background:#edf4ff;color:#1877f2 !important;}
+.network-link-logo--threads,
+.network-link-logo--x,
+.network-link-logo--tiktok {background:#eef0f3;color:#111827 !important;}
+.network-link-logo--whatsapp {background:#eaf8ef;color:#147d43 !important;}
+.network-link-logo--linkedin {background:#edf5ff;color:#0a66c2 !important;}
+.network-link-logo--generic {background:#101827;color:#d5ad3c !important;}
+.network-link-card img {max-width:100%;}
+@media (max-width:560px) {
+  .network-link-card {min-height:46px !important;padding:.52rem .68rem !important;}
+}
