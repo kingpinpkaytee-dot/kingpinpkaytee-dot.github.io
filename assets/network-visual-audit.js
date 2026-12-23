@@ -168,16 +168,46 @@
       for(const [property,value] of Object.entries({'color':color,'-webkit-text-fill-color':color,'opacity':'1','text-shadow':color==='#fff'?'0 1px 8px rgba(0,0,0,.62)':'none'}))el.style.setProperty(property,value,'important');
     }
   }
+  function repairGoogleStatusBadges(){
+    const svgPaths = '<path fill="#4285F4" d="M43.611 20.083H42V20H24v8h11.303c-.794 2.237-2.231 4.166-4.084 5.565l6.19 5.238C41.27 35.563 44 30.138 44 24c0-1.341-.138-2.65-.389-3.917z"/><path fill="#34A853" d="M24 44c5.166 0 9.86-1.977 13.409-5.197l-6.19-5.238C29.155 35.091 26.715 36 24 36c-5.202 0-9.626-3.329-11.29-7.966l-6.55 5.047C9.505 39.556 16.227 44 24 44z"/><path fill="#FBBC05" d="M12.71 28.034 6.16 33.081C9.505 39.556 16.227 44 24 44v-8c-5.202 0-9.626-3.329-11.29-7.966z"/><path fill="#EA4335" d="M12.877 19.51 6.306 14.691C4.83 17.482 4 20.634 4 24c0 3.275.79 6.365 2.19 9.081l6.55-5.047C12.27 26.87 12 25.46 12 24c0-1.601.314-3.129.877-4.49z"/><path fill="#4285F4" d="M24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4c-7.682 0-14.344 4.337-17.694 10.691l6.571 4.819C14.655 15.108 19.021 12 24 12z"/>';
+    const svgNS='http://www.w3.org/2000/svg';
+    document.querySelectorAll('.dg-google-status-wrap .dg-google-status, #diggerman-google-status-badge').forEach(badge=>{
+      let mark=badge.querySelector('.dg-google-status__g');
+      if(!mark)return;
+      if(mark.tagName.toLowerCase()!=='svg'){
+        const svg=document.createElementNS(svgNS,'svg');
+        svg.setAttribute('class','dg-google-status__g');
+        mark.replaceWith(svg);
+        mark=svg;
+      }
+      mark.setAttribute('viewBox','0 0 48 48');
+      mark.setAttribute('aria-hidden','true');
+      mark.setAttribute('focusable','false');
+      mark.innerHTML=svgPaths;
+      for(const [property,value] of Object.entries({
+        display:'block',width:'24px',height:'24px',flex:'0 0 24px',
+        background:'none',backgroundImage:'none',color:'inherit',
+        '-webkit-text-fill-color':'initial','-webkit-background-clip':'initial',
+        'background-clip':'initial','text-shadow':'none'
+      }))mark.style.setProperty(property,value,'important');
+      const gold=badge.querySelector('.dg-google-status__copy small');
+      if(gold){
+        gold.style.setProperty('color','#e9d7a0','important');
+        gold.style.setProperty('-webkit-text-fill-color','#e9d7a0','important');
+        gold.style.setProperty('text-shadow','none','important');
+      }
+    });
+  }
   let mutationObserver=null,refreshPending=false;
   function observeDynamicContent(){
     if(!document.body||mutationObserver)return;
     mutationObserver=new MutationObserver(records=>{
       if(refreshPending||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;
-      refreshPending=true;requestAnimationFrame(()=>{refreshPending=false;repairLinks();markSurfaces()});
+      refreshPending=true;requestAnimationFrame(()=>{refreshPending=false;repairLinks();markSurfaces();repairGoogleStatusBadges()});
     });
     mutationObserver.observe(document.body,{childList:true,subtree:true});
   }
-  function run(){repairLinks();markSurfaces();observeDynamicContent()}
+  function run(){repairLinks();markSurfaces();repairGoogleStatusBadges();observeDynamicContent()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
-  window.addEventListener('load',()=>{repairLinks();markSurfaces()},{once:true});
+  window.addEventListener('load',()=>{repairLinks();markSurfaces();repairGoogleStatusBadges()},{once:true});
 })();
