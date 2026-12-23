@@ -63,7 +63,10 @@
   -webkit-text-fill-color:currentColor !important;
   text-shadow:none !important;
 }
-.network-link-logo svg {width:19px;height:19px;display:block;fill:currentColor;stroke:currentColor;}
+.network-link-logo svg {width:20px;height:20px;display:block;fill:currentColor;stroke:none;overflow:visible;}
+.network-link-logo svg path[stroke],
+.network-link-logo svg circle[stroke],
+.network-link-logo svg rect[stroke] {vector-effect:non-scaling-stroke;}
 .network-link-logo--digger,
 .network-link-logo--kingpin {background:#101827;color:#d5ad3c !important;}
 .network-link-logo--spotify {background:#eaf8ef;color:#147d43 !important;}
