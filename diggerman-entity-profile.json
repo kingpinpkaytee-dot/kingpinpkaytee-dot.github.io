@@ -100,7 +100,13 @@
     "@id": "https://kingpinpkaytee-dot.github.io/#person",
     "name": "Dico Nhlakanipho Dube",
     "alternateName": [
-      "Dico Nhlakanipho Phakathi"
+      "Dico Nhlakanipho Phakathi",
+      "DiggerMan",
+      "DiggerMan SA",
+      "Dico Dube",
+      "Dico Phakathi",
+      "Nhlakanipho Dube",
+      "Nhlakanipho Phakathi"
     ],
     "description": "Dico Nhlakanipho Dube, also known as Dico Nhlakanipho Phakathi, is the person behind the DiggerMan recording-artist identity.",
     "url": "https://kingpinpkaytee-dot.github.io/#person",
@@ -109,7 +115,20 @@
       "https://www.instagram.com/nhlakanipho_phakathi",
       "https://www.threads.net/@nhlakanipho_phakathi",
       "https://x.com/KPkaytee1346",
-      "https://www.tiktok.com/@dico_nhlakaniphophakathi"
+      "https://www.tiktok.com/@dico_nhlakaniphophakathi",
+      "https://kingpinpkaytee-dot.github.io/",
+      "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+      "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/",
+      "https://open.spotify.com/artist/7fSMDP0eWrFwYol9Vye2Ty",
+      "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503",
+      "https://music.apple.com/za/artist/diggerman/6791728105",
+      "https://www.shazam.com/artist/diggerman/6791728105",
+      "https://app.artistlauncher.com/a/kingpinpkaytee",
+      "https://app.artistlauncher.com/pg/diggerman",
+      "https://hearthis.at/diggerman/",
+      "https://musicinafrica.net/directory/diggerman/",
+      "https://riddimsworld.com/africa/artist/diggerman/",
+      "https://songstats.com/artist/fic8756h/diggerman"
     ],
     "memberOf": {
       "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
@@ -120,6 +139,73 @@
       },
       {
         "@id": "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://app.artistlauncher.com/a/kingpinpkaytee",
+        "url": "https://app.artistlauncher.com/a/kingpinpkaytee",
+        "name": "DiggerMan artist identity profile — ArtistLauncher"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://app.artistlauncher.com/pg/diggerman",
+        "url": "https://app.artistlauncher.com/pg/diggerman",
+        "name": "DiggerMan catalogue and podcast profile — ArtistLauncher"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://app.artistlauncher.com/pg/diggerman/diggerman-mix-2026",
+        "url": "https://app.artistlauncher.com/pg/diggerman/diggerman-mix-2026",
+        "name": "DiggerMan Mix 2026 — ArtistLauncher"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://kingpinpkaytee-dot.github.io/",
+        "url": "https://kingpinpkaytee-dot.github.io/",
+        "name": "DiggerMan Official Hub"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+        "url": "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+        "name": "DiggerMan Official Artist Website"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://kingpinpkaytee-dot.github.io/diggerman-site/music/",
+        "url": "https://kingpinpkaytee-dot.github.io/diggerman-site/music/",
+        "name": "DiggerMan Official Music Catalogue"
+      }
+    ],
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "MusicBrainz Artist ID",
+      "value": "56a9fd42-e71b-4292-93b2-6662e1588503",
+      "url": "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503"
+    },
+    "mainEntityOfPage": {
+      "@id": "https://kingpinpkaytee-dot.github.io/diggerman-site/"
+    },
+    "knowsAbout": [
+      "South African Amapiano",
+      "Afro House",
+      "Deep House",
+      "Independent music releases",
+      "Songwriting",
+      "Music production"
+    ],
+    "hasOccupation": [
+      {
+        "@type": "Occupation",
+        "name": "Recording Artist"
+      },
+      {
+        "@type": "Occupation",
+        "name": "Songwriter"
+      },
+      {
+        "@type": "Occupation",
+        "name": "Music Producer"
       }
     ]
   }
