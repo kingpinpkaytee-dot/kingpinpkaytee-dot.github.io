@@ -8,7 +8,7 @@
     "DiggerMan SA",
     "Dico Nhlakanipho Phakathi"
   ],
-  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory.",
+  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory. The official managed YouTube social channel @KingpinPkaytee is DiggerMan's video, visual-release and artist-update doorway; it is distinct from the YouTube Music artist profile.",
   "url": "https://kingpinpkaytee-dot.github.io/",
   "genre": [
     "Amapiano",
@@ -46,7 +46,8 @@
     "https://riddimsworld.com/africa/artist/diggerman/",
     "https://musicinafrica.net/directory/diggerman/",
     "https://hearthis.at/diggerman/",
-    "https://app.artistlauncher.com/a/kingpinpkaytee"
+    "https://app.artistlauncher.com/a/kingpinpkaytee",
+    "https://www.youtube.com/@KingpinPkaytee"
   ],
   "parentOrganization": {
     "@type": "Organization",
@@ -128,7 +129,8 @@
       "https://hearthis.at/diggerman/",
       "https://musicinafrica.net/directory/diggerman/",
       "https://riddimsworld.com/africa/artist/diggerman/",
-      "https://songstats.com/artist/fic8756h/diggerman"
+      "https://songstats.com/artist/fic8756h/diggerman",
+      "https://www.youtube.com/@KingpinPkaytee"
     ],
     "memberOf": {
       "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
