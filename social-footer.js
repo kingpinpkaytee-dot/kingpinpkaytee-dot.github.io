@@ -7,7 +7,7 @@ if(document.head&&!document.querySelector('link[data-dg-phase16-visibility="true
  link.rel="stylesheet";link.href=dgPhase16Css;link.dataset.dgPhase16Visibility="true";
  document.head.appendChild(link);
 }
-if(document.head&&!document.querySelector('script[data-dg-mix-rss-network="true"]')){
+if(document.head&&!document.querySelector('script[data-dg-mix-rss-network="true"],script[src*="diggerman-mix-rss-network.js"]')){
  const script=document.createElement("script");
  script.src=dgPhase16Js;script.defer=true;script.dataset.dgMixRssNetwork="true";
  document.head.appendChild(script);
