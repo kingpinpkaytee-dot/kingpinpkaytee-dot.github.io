@@ -162,8 +162,8 @@
       else if(!image&&a>.76&&r<90&&g<115&&b<150)el.classList.add('network-dark-surface');
     }
     const titleSelector='h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],[class*="kicker" i],[class*="eyebrow" i]';
-    const identitySubtitleSelector='.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small';
-    const cardTitleSelector='.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong';
+    const identitySubtitleSelector='.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label';
+    const cardTitleSelector='.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong';
     const goldSelector=`${titleSelector},${identitySubtitleSelector},${cardTitleSelector}`;
     for(const el of document.querySelectorAll(`${goldSelector},p,li,small,span,strong,em,blockquote,figcaption,dt,dd,label,summary,a`)){
       const goldText=el.matches(goldSelector);
@@ -198,10 +198,16 @@
         '-webkit-text-fill-color':'initial','-webkit-background-clip':'initial',
         'background-clip':'initial','text-shadow':'none'
       }))mark.style.setProperty(property,value,'important');
+      const title=badge.querySelector('.dg-google-status__copy strong');
+      if(title){
+        title.style.setProperty('color','#fff','important');
+        title.style.setProperty('-webkit-text-fill-color','#fff','important');
+        title.style.setProperty('text-shadow','none','important');
+      }
       const gold=badge.querySelector('.dg-google-status__copy small');
       if(gold){
-        gold.style.setProperty('color','#e9d7a0','important');
-        gold.style.setProperty('-webkit-text-fill-color','#e9d7a0','important');
+        gold.style.setProperty('color','#FFD700','important');
+        gold.style.setProperty('-webkit-text-fill-color','#FFD700','important');
         gold.style.setProperty('text-shadow','none','important');
       }
     });
