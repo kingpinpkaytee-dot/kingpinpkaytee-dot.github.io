@@ -105,3 +105,27 @@ html body .network-link-card :is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="h
 @media (max-width:560px) {
   .network-link-card {min-height:46px !important;padding:.52rem .68rem !important;}
 }
+
+
+/* Google Search Console badge: keep the product name white, verification status bright gold, and the native multicolour Google G. */
+#diggerman-google-status-badge .dg-google-status__copy strong,
+.dg-google-status-wrap .dg-google-status .dg-google-status__copy strong {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:none !important;
+}
+#diggerman-google-status-badge .dg-google-status__copy small,
+.dg-google-status-wrap .dg-google-status .dg-google-status__copy small {
+  color:#FFD700 !important;
+  -webkit-text-fill-color:#FFD700 !important;
+  text-shadow:none !important;
+}
+#diggerman-google-status-badge .dg-google-status__g,
+.dg-google-status-wrap .dg-google-status .dg-google-status__g {
+  display:block !important;
+  background:none !important;
+  color:initial !important;
+  -webkit-text-fill-color:initial !important;
+  -webkit-background-clip:initial !important;
+  background-clip:initial !important;
+}
