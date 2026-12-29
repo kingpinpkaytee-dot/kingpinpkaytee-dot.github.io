@@ -14,7 +14,7 @@ if(document.head){
     if(node["@type"]==="MusicGroup"){
      if(!Array.isArray(node.sameAs))node.sameAs=[];
      if(!node.sameAs.includes(dgSubmitMusicProfile)){node.sameAs.push(dgSubmitMusicProfile);changed=true;}
-     if(typeof node.description==="string"&&!/SubmitMusic\\.ca/i.test(node.description)){node.description+=" "+dgProfileDescription;changed=true;}
+     if(typeof node.description==="string"&&!/SubmitMusic\.ca/i.test(node.description)){node.description+=" "+dgProfileDescription;changed=true;}
      if(!Array.isArray(node.subjectOf))node.subjectOf=[];
      if(!node.subjectOf.some(function(item){return item&&(item.url===dgSubmitMusicProfile||item["@id"]===dgSubmitMusicProfile+"#webpage");})){node.subjectOf.push(dgProfilePage);changed=true;}
     }
