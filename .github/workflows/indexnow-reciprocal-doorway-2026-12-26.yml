@@ -1,4 +1,4 @@
-name: IndexNow — reciprocal doorway refresh — 26 December 2026
+name: IndexNow — Phase 21 network refresh — 29 December 2026
 
 on:
   push:
@@ -13,9 +13,9 @@ permissions:
 jobs:
   notify-indexnow:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Verify IndexNow key and updated Hub homepage
+      - name: Verify IndexNow key and Phase 21 destinations
         shell: bash
         env:
           HUB_KEY: a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff
@@ -30,12 +30,22 @@ jobs:
           fi
           echo "Verified the public IndexNow key file."
 
-          URL="https://kingpinpkaytee-dot.github.io/"
-          code="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' --head "$URL")"
-          echo "$code $URL"
-          [[ "$code" =~ ^2[0-9][0-9]$ ]]
+          URLS=(
+            "https://kingpinpkaytee-dot.github.io/"
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/"
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/music/"
+            "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/"
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/"
+            "https://kingpinpkaytee-dot.github.io/assets/submitmusic-logo.svg"
+          )
 
-      - name: Notify IndexNow
+          for URL in "${URLS[@]}"; do
+            code="$(curl --fail --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$URL")"
+            echo "$code $URL"
+            [[ "$code" =~ ^2[0-9][0-9]$ ]]
+          done
+
+      - name: Notify IndexNow with Phase 21 network destinations
         shell: bash
         env:
           HUB_KEY: a8e60bb16c29588442c7cffe39313c23ada8ca648cc2cc264f3f49f8e2ab80ff
@@ -43,7 +53,14 @@ jobs:
         run: |
           set -euo pipefail
 
-          URLS='["https://kingpinpkaytee-dot.github.io/"]'
+          URLS='[
+            "https://kingpinpkaytee-dot.github.io/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-site/music/",
+            "https://kingpinpkaytee-dot.github.io/diggerman-media-press-kit/",
+            "https://kingpinpkaytee-dot.github.io/thekingpin-entertainment-site/",
+            "https://kingpinpkaytee-dot.github.io/assets/submitmusic-logo.svg"
+          ]'
           payload="$(jq -n \
             --arg host "kingpinpkaytee-dot.github.io" \
             --arg key "$HUB_KEY" \
@@ -66,6 +83,6 @@ jobs:
           rm -f "$body_file"
 
           case "$code" in
-            200|202) echo "IndexNow accepted the updated Hub homepage URL." ;;
+            200|202) echo "IndexNow accepted the Phase 21 DiggerMan network URL batch." ;;
             *) echo "IndexNow submission failed." >&2; exit 1 ;;
           esac
