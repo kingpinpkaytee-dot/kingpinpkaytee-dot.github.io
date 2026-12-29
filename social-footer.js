@@ -3,6 +3,27 @@
 const dgSubmitMusicProfile="https://www.submitmusic.ca/artist/diggerman";
 if(document.head&&!document.querySelector('link[rel="me"][href="'+dgSubmitMusicProfile+'"]')){const rel=document.createElement("link");rel.rel="me";rel.href=dgSubmitMusicProfile;document.head.appendChild(rel);}
 if(document.head&&!document.querySelector('meta[property="og:see_also"][content="'+dgSubmitMusicProfile+'"]')){const meta=document.createElement("meta");meta.setAttribute("property","og:see_also");meta.content=dgSubmitMusicProfile;document.head.appendChild(meta);}
+if(document.head){
+ const dgProfileDescription="DiggerMan's public SubmitMusic.ca artist profile connects his Spotify releases with the platform's curated playlist discovery and rotation network.";
+ const dgProfilePage={"@type":"WebPage","@id":dgSubmitMusicProfile+"#webpage","url":dgSubmitMusicProfile,"name":"DiggerMan artist profile — SubmitMusic.ca","description":"Public DiggerMan artist profile connecting the artist's Spotify music with SubmitMusic.ca's curated playlist discovery and rotation network.","about":{"@id":"https://kingpinpkaytee-dot.github.io/#musicgroup"}};
+ document.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){
+  try{
+   const data=JSON.parse(el.textContent);const seen=new WeakSet();let changed=false;
+   function visit(node){
+    if(!node||typeof node!=="object"||seen.has(node))return;seen.add(node);
+    if(node["@type"]==="MusicGroup"){
+     if(!Array.isArray(node.sameAs))node.sameAs=[];
+     if(!node.sameAs.includes(dgSubmitMusicProfile)){node.sameAs.push(dgSubmitMusicProfile);changed=true;}
+     if(typeof node.description==="string"&&!/SubmitMusic\\.ca/i.test(node.description)){node.description+=" "+dgProfileDescription;changed=true;}
+     if(!Array.isArray(node.subjectOf))node.subjectOf=[];
+     if(!node.subjectOf.some(function(item){return item&&(item.url===dgSubmitMusicProfile||item["@id"]===dgSubmitMusicProfile+"#webpage");})){node.subjectOf.push(dgProfilePage);changed=true;}
+    }
+    if(Array.isArray(node))node.forEach(visit);else Object.keys(node).forEach(function(key){visit(node[key]);});
+   }
+   visit(data);if(changed)el.textContent=JSON.stringify(data);
+  }catch(_error){}
+ });
+}
 const dgPhase16Css="https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1391";
 const dgPhase16Js="https://kingpinpkaytee-dot.github.io/assets/diggerman-mix-rss-network.js?v=20261220-1390";
 if(document.head&&!document.querySelector('link[data-dg-phase16-visibility="true"]')){
