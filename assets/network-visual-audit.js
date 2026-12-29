@@ -161,11 +161,19 @@
       if(a>.88&&r>=220&&g>=220&&b>=220)el.classList.add('network-white-surface');
       else if(!image&&a>.76&&r<90&&g<115&&b<150)el.classList.add('network-dark-surface');
     }
-    for(const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,small,span,strong,em,blockquote,figcaption,dt,dd,label,summary,a')){
-      if(el.closest('.network-link-card,.network-link-logo,.brand-mark,.dg-social-logo'))continue;
-      const surface=el.closest('.network-white-surface,.network-dark-surface,.network-image-surface');if(!surface)continue;
-      const color=surface.classList.contains('network-white-surface')?'#172033':'#fff';
-      for(const [property,value] of Object.entries({'color':color,'-webkit-text-fill-color':color,'opacity':'1','text-shadow':color==='#fff'?'0 1px 8px rgba(0,0,0,.62)':'none'}))el.style.setProperty(property,value,'important');
+    const titleSelector='h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i]';
+    const identitySubtitleSelector='.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small';
+    const cardTitleSelector='.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong';
+    const goldSelector=`${titleSelector},${identitySubtitleSelector},${cardTitleSelector}`;
+    for(const el of document.querySelectorAll(`${goldSelector},p,li,small,span,strong,em,blockquote,figcaption,dt,dd,label,summary,a`)){
+      const goldText=el.matches(goldSelector);
+      if(el.closest('.network-link-logo,.brand-mark,.dg-social-logo'))continue;
+      if(el.closest('.network-link-card')&&!goldText)continue;
+      const surface=el.closest('.network-white-surface,.network-dark-surface,.network-image-surface');if(!surface&&!goldText)continue;
+      const light=!surface||surface.classList.contains('network-white-surface')||surface.classList.contains('network-link-card');
+      const color=goldText?(light?'#80600F':'#E9D7A0'):(light?'#172033':'#fff');
+      const shadow=goldText?(light?'none':'0 1px 8px rgba(0,0,0,.62)'):(color==='#fff'?'0 1px 8px rgba(0,0,0,.62)':'none');
+      for(const [property,value] of Object.entries({'color':color,'-webkit-text-fill-color':color,'opacity':'1','text-shadow':shadow}))el.style.setProperty(property,value,'important');
     }
   }
   function repairGoogleStatusBadges(){
