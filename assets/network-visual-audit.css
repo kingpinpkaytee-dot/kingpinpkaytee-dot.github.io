@@ -86,17 +86,17 @@
 .network-link-logo--linkedin {background:#edf5ff;color:#0a66c2 !important;}
 .network-link-logo--generic {background:#101827;color:#d5ad3c !important;}
 /* Gold hierarchy across the network; use deeper gold on light cards for contrast. */
-:is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong,.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small) {
+:is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],[class*="kicker" i],[class*="eyebrow" i],.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong,.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small) {
   color:#80600F !important;
   -webkit-text-fill-color:#80600F !important;
   text-shadow:none !important;
 }
-:where(.network-image-surface,.network-dark-surface) :is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong,.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small) {
+:where(.network-image-surface,.network-dark-surface) :is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],[class*="kicker" i],[class*="eyebrow" i],.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong,.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small) {
   color:#E9D7A0 !important;
   -webkit-text-fill-color:#E9D7A0 !important;
   text-shadow:0 1px 8px rgba(0,0,0,.62) !important;
 }
-html body .network-link-card :is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],strong,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label) {
+html body .network-link-card :is(h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],[class*="kicker" i],[class*="eyebrow" i],strong,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label) {
   color:#80600F !important;
   -webkit-text-fill-color:#80600F !important;
   text-shadow:none !important;

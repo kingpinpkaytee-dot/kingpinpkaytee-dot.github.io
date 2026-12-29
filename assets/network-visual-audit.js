@@ -161,7 +161,7 @@
       if(a>.88&&r>=220&&g>=220&&b>=220)el.classList.add('network-white-surface');
       else if(!image&&a>.76&&r<90&&g<115&&b<150)el.classList.add('network-dark-surface');
     }
-    const titleSelector='h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i]';
+    const titleSelector='h1,h2,h3,h4,h5,h6,[class*="title" i],[class*="heading" i],[class*="subtitle" i],[class*="sub-heading" i],[class*="kicker" i],[class*="eyebrow" i]';
     const identitySubtitleSelector='.identity-card dt,.dg-identity-reference-copy small,.identity-card .identity-reference-grid .brand-copy small,.dg-identity-reference-label,.dg-google-status__copy small';
     const cardTitleSelector='.network-link-card strong,.profile-link-card strong,.team-outbound-link .brand-copy strong,.dg-social-copy strong,.dg-discovery-copy strong,.dg-identity-reference-copy strong,.identity-card .identity-reference-grid .brand-copy strong,.dg-google-status__copy strong';
     const goldSelector=`${titleSelector},${identitySubtitleSelector},${cardTitleSelector}`;
