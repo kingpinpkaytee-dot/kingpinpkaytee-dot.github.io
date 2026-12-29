@@ -8,7 +8,7 @@
     "DiggerMan SA",
     "Dico Nhlakanipho Phakathi"
   ],
-  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory. The official managed YouTube social channel @KingpinPkaytee is DiggerMan's video, visual-release and artist-update doorway; it is distinct from the YouTube Music artist profile.",
+  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory. The official managed YouTube social channel @KingpinPkaytee is DiggerMan's video, visual-release and artist-update doorway; it is distinct from the YouTube Music artist profile. DiggerMan's public SubmitMusic.ca artist profile connects his Spotify releases with the platform's curated playlist discovery and rotation network.",
   "url": "https://kingpinpkaytee-dot.github.io/",
   "genre": [
     "Amapiano",
@@ -47,7 +47,8 @@
     "https://musicinafrica.net/directory/diggerman/",
     "https://hearthis.at/diggerman/",
     "https://app.artistlauncher.com/a/kingpinpkaytee",
-    "https://www.youtube.com/@KingpinPkaytee"
+    "https://www.youtube.com/@KingpinPkaytee",
+    "https://www.submitmusic.ca/artist/diggerman"
   ],
   "parentOrganization": {
     "@type": "Organization",
@@ -100,6 +101,16 @@
       "@id": "https://www.findglocal.com/ZA/Pongola/942360285829805/DiggerMan#webpage",
       "url": "https://www.findglocal.com/ZA/Pongola/942360285829805/DiggerMan",
       "name": "DiggerMan public artist directory listing — FindGlocal"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.submitmusic.ca/artist/diggerman#webpage",
+      "url": "https://www.submitmusic.ca/artist/diggerman",
+      "name": "DiggerMan artist profile — SubmitMusic.ca",
+      "description": "Public DiggerMan artist profile connecting the artist’s submitted Spotify music with SubmitMusic.ca’s curated playlist discovery and rotation network.",
+      "about": {
+        "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
+      }
     }
   ],
   "member": {
