@@ -1,5 +1,8 @@
 /* Shared social footer — DiggerMan / The Kingpin */
 (()=>{"use strict";
+const dgSubmitMusicProfile="https://www.submitmusic.ca/artist/diggerman";
+if(document.head&&!document.querySelector('link[rel="me"][href="'+dgSubmitMusicProfile+'"]')){const rel=document.createElement("link");rel.rel="me";rel.href=dgSubmitMusicProfile;document.head.appendChild(rel);}
+if(document.head&&!document.querySelector('meta[property="og:see_also"][content="'+dgSubmitMusicProfile+'"]')){const meta=document.createElement("meta");meta.setAttribute("property","og:see_also");meta.content=dgSubmitMusicProfile;document.head.appendChild(meta);}
 const dgPhase16Css="https://kingpinpkaytee-dot.github.io/assets/diggerman-phase16-visibility.css?v=20261220-1391";
 const dgPhase16Js="https://kingpinpkaytee-dot.github.io/assets/diggerman-mix-rss-network.js?v=20261220-1390";
 if(document.head&&!document.querySelector('link[data-dg-phase16-visibility="true"]')){
