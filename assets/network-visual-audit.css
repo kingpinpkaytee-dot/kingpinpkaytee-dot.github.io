@@ -25,20 +25,49 @@
   border:1px solid #d5dce6 !important;
   border-radius:12px !important;
   background:#fff !important;
-  color:#172033 !important;
-  -webkit-text-fill-color:#172033 !important;
+  color:#80600F !important;
+  -webkit-text-fill-color:#80600F !important;
   text-decoration:none !important;
   text-shadow:none !important;
+  font-family:inherit !important;
+  font-size:.9rem !important;
+  font-weight:800 !important;
+  line-height:1.25 !important;
   vertical-align:middle !important;
   box-shadow:0 4px 13px rgba(5,16,31,.12) !important;
   transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease !important;
 }
 .network-link-card,
 .network-link-card :not(.network-link-logo):not(.network-link-logo *) {
-  color:#172033 !important;
-  -webkit-text-fill-color:#172033 !important;
+  color:#80600F !important;
+  -webkit-text-fill-color:#80600F !important;
   opacity:1 !important;
   text-shadow:none !important;
+}
+html body .network-link-card :where(:not(.network-link-logo):not(.network-link-logo *):not(.brand-mark):not(.brand-mark *):not(.dg-social-logo):not(.dg-social-logo *):not(svg):not(path):not(img):not(.dg-social-arrow):not(.dg-social-arrow *):not(.dg-discovery-arrow):not(.dg-discovery-arrow *):not(.ksf-arrow):not(.ksf-arrow *)),
+html body #kingpin-social-footer .network-link-card :where(:not(.network-link-logo):not(.network-link-logo *):not(.brand-mark):not(.brand-mark *):not(.dg-social-logo):not(.dg-social-logo *):not(svg):not(path):not(img):not(.dg-social-arrow):not(.dg-social-arrow *):not(.dg-discovery-arrow):not(.dg-discovery-arrow *):not(.ksf-arrow):not(.ksf-arrow *)) {
+  color:#80600F !important;
+  -webkit-text-fill-color:#80600F !important;
+  font-family:inherit !important;
+  font-size:.9rem !important;
+  font-weight:800 !important;
+  line-height:1.25 !important;
+}
+html body .network-link-card :is(small,[class*="description" i],[class*="subtitle" i],[class*="caption" i],.team-link-check),
+html body #kingpin-social-footer .network-link-card :is(small,[class*="description" i],[class*="subtitle" i],[class*="caption" i],.team-link-check) {
+  color:#80600F !important;
+  -webkit-text-fill-color:#80600F !important;
+  font-size:.75rem !important;
+  font-weight:600 !important;
+  line-height:1.3 !important;
+}
+html body .network-link-card :is(.dg-social-arrow,.dg-discovery-arrow,.ksf-arrow),
+html body #kingpin-social-footer .network-link-card :is(.dg-social-arrow,.dg-discovery-arrow,.ksf-arrow) {
+  color:#80600F !important;
+  -webkit-text-fill-color:#80600F !important;
+  font-size:1.15rem !important;
+  font-weight:400 !important;
+  line-height:1 !important;
 }
 .network-link-card:hover,
 .network-link-card:focus-visible {
