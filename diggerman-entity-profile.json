@@ -8,19 +8,27 @@
     "DiggerMan SA",
     "Dico Nhlakanipho Phakathi"
   ],
-  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory. The official managed YouTube social channel @KingpinPkaytee is DiggerMan's video, visual-release and artist-update doorway; it is distinct from the YouTube Music artist profile. DiggerMan's public SubmitMusic.ca artist profile connects his Spotify releases with the platform's curated playlist discovery and rotation network.",
+  "description": "DiggerMan is a South African independent recording artist and songwriter from Riverlea, West Johannesburg. His artist catalogue and creative identity connect Amapiano, Afro House and Deep House with personal storytelling and place-based cultural memory. The official managed YouTube social channel @KingpinPkaytee is DiggerMan's video, visual-release and artist-update doorway; it is distinct from the YouTube Music artist profile. DiggerMan's public SubmitMusic.ca artist profile connects his Spotify releases with the platform's curated playlist discovery and rotation network. The public Songshare artist profile provides a smart-link destination for DiggerMan's music and social-platform listening links.",
   "url": "https://kingpinpkaytee-dot.github.io/",
   "genre": [
     "Amapiano",
     "Afro House",
     "Deep House"
   ],
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "MusicBrainz Artist ID",
-    "value": "56a9fd42-e71b-4292-93b2-6662e1588503",
-    "url": "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503"
-  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "MusicBrainz Artist ID",
+      "value": "56a9fd42-e71b-4292-93b2-6662e1588503",
+      "url": "https://musicbrainz.org/artist/56a9fd42-e71b-4292-93b2-6662e1588503"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "Songshare Artist Profile ID",
+      "value": "fic8756h",
+      "url": "https://songshare.com/artist/fic8756h"
+    }
+  ],
   "sameAs": [
     "https://kingpinpkaytee-dot.github.io/",
     "https://kingpinpkaytee-dot.github.io/diggerman-site/",
@@ -48,7 +56,8 @@
     "https://hearthis.at/diggerman/",
     "https://app.artistlauncher.com/a/kingpinpkaytee",
     "https://www.youtube.com/@KingpinPkaytee",
-    "https://www.submitmusic.ca/artist/diggerman"
+    "https://www.submitmusic.ca/artist/diggerman",
+    "https://songshare.com/artist/fic8756h"
   ],
   "parentOrganization": {
     "@type": "Organization",
@@ -110,6 +119,22 @@
       "description": "Public DiggerMan artist profile connecting the artist’s submitted Spotify music with SubmitMusic.ca’s curated playlist discovery and rotation network.",
       "about": {
         "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://songshare.com/artist/fic8756h#webpage",
+      "url": "https://songshare.com/artist/fic8756h",
+      "name": "DiggerMan artist smart-link profile — Songshare",
+      "description": "Public Songshare artist profile for DiggerMan, providing a smart-link destination for music and social-platform listening links.",
+      "about": {
+        "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
+      },
+      "mainEntity": {
+        "@id": "https://kingpinpkaytee-dot.github.io/#musicgroup"
+      },
+      "isPartOf": {
+        "@id": "https://songshare.com/#website"
       }
     }
   ],
